@@ -16,10 +16,10 @@
 package org.statefive.clic;
 
 /**
- * Base class for prefix and standard argument configurations. For all
- * implementations, arguments are always parsed in the order they are
- * encountered on the command line and associated with the relevant
- * configuration associated with the specified argument.
+ * Base class for standard argument configurations. For all implementations,
+ * arguments are always parsed in the order they are encountered on the command
+ * line and associated with the relevant configuration associated with the
+ * specified argument.
  *
  * <p>
  * Prefix and standard arguments are similar to standard command line switches

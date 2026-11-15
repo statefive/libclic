@@ -16,6 +16,11 @@
 package org.statefive.clic;
 
 /**
+ * Option configurations define groups of options for top-level application
+ * options as well as option configurations for {@link Command}s. Option
+ * configurations must precede any {@link ArgsConfiguration}s (if any argument
+ * configurations are defined).
+ * 
  * Contains information from a set of properties of the form
  * {@code option.<config-name>.*}. The following option values are supported:
  *

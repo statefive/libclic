@@ -237,7 +237,7 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * <p>
  * Regardless of how the lines are escaped with regard to the number of
  * characters per line, this will not affect the CLI help output since the CLI
- * null {@link HelpFormatter} will format this according to the API rules for
+ * {@link HelpFormatter} will format this according to the API rules for
  * line sizes.
  *
  * <p>

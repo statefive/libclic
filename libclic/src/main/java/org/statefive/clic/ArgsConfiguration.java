@@ -15,6 +15,8 @@
  */
 package org.statefive.clic;
 
+import org.statefive.clic.valuetype.ListType;
+
 /**
  * Contains information from a set of properties of the form
  * {@code args.<config-name>.*}.
@@ -32,10 +34,10 @@ package org.statefive.clic;
  *
  * <p>
  * Argument configurations can be applied to both standard (non-command)
- * configurations as well as be applied to {@link Command}s. In the latter case
- * the argument configurations must be defined after the command has been
- * defined in the CLC file. Commands may contain arguments only if the given
- * command does not contain any child commands.
+ * {@link OptionConfiguration}s as well as be applied to {@link Command}s. In
+ * the latter case the argument configurations must be defined after the command
+ * has been defined in the CLC file. Commands may contain arguments only if the
+ * given command does not contain any child commands.
  *
  * <p>
  * The rules for defining argument configurations are described as follows (and
@@ -52,8 +54,10 @@ package org.statefive.clic;
  * processed. Furthermore, if an argument is defined as having zero length then
  * it can have no associated type, type properties or argument name;</li>
  * <li>So long as the argument configuration is not capped at zero, the
- * configuration can be of any type except {@link ListType}. List types may be
- * supported in a future release;</li>
+ * configuration can be of any value type if the length is 1. Otherwise, if the
+ * configuration is unbounded or greater than 1 the arguments will be a list of
+ * the given type, and if the type is a {@link ListType} the value will be a
+ * list of lists of the given type;</li>
  * <li>Defining an argument with {@code null} length implies that the argument
  * length is unbounded and can contain any number of arguments of the given
  * type. Once an argument is defined as unbounded length then no more argument
