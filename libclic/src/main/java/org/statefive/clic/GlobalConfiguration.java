@@ -183,8 +183,8 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * file {@code META-INF/MANIFEST.MF} by supplying the value
  * {@code ${manifest:<MANIFEST-KEY>}} where {@code <MANIFFEST-KEY>} is a
  * manifest entry. For example if the manifest file contains an entry with {@code
- * Implementation-Version: 1.2.3}, then giving the version option text as
- * {@code Version ${manifest:Implementation-Version}} then the text of the
+ * Implementation-Version: Version 1.2.3}, then giving the version option text
+ * as {@code Version ${manifest:Implementation-Version}} then the text of the
  * version information will be "Version 1.2.3"</li>
  * </ul>
  *
