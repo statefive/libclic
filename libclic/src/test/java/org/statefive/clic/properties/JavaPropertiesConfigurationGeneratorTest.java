@@ -76,7 +76,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(20, lineSet.size());
+        assertEquals(21, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "host-name");
@@ -111,7 +111,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(21, lineSet.size());
+        assertEquals(22, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "byte-val");
@@ -148,7 +148,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(21, lineSet.size());
+        assertEquals(22, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "short-val");
@@ -224,7 +224,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(21, lineSet.size());
+        assertEquals(22, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "short-val");
@@ -258,7 +258,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(21, lineSet.size());
+        assertEquals(22, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "short-val");
@@ -291,7 +291,7 @@ public class JavaPropertiesConfigurationGeneratorTest {
         }
         Set<String> skip = new HashSet<>();
         skip.add(GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = false");
-        assertEquals(20, lineSet.size());
+        assertEquals(21, lineSet.size());
         PropertiesTestHelper.containsProperty(lineData, 
                 GlobalConfiguration.GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = true");
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet, skip);

@@ -483,6 +483,7 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
             processHelpCommandHeader(sb, config);
             processHelpCommandFooter(sb, config);
             processHelpSwitchOpts(sb, config);
+            processHelpFormatterDeprecated(sb, config);
             processHelpAutoUsage(sb, config);
             processHelpFormatColumnSpacing(sb, config);
             processHelpFormatLeftPad(sb, config);
@@ -553,7 +554,7 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
      * {@code false} otherwise.
      *
      * @throws ClcException if there are regular expression patterns that have
-     * invlid syntax.
+     * invalid syntax.
      */
     private boolean include(PropertyNameFilter propertyFilter, String key)
             throws ClcException {
@@ -945,16 +946,14 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
 
     /**
      * Check to see if {@link ClcParser#TYPE} is set; if not set will be set to
-     * {@link OptionsTypeEnum#LONG} - otherwise, allowed values are
-     * {@link OptionsTypeEnum#LONG}, {@link OptionsTypeEnum#BOTH} or
-     * {@link OptionsTypeEnum#SHORT}.
+     * {@link OptionsTypeEnum#LONG}.
      *
      * @param sb non-{@code null} builder to append to.
      *
      * @param config non-{@code null} configuration to check; may be empty.
      *
-     * @throws ClcException if option type is set and is not one of
-     * {@link OptionsTypeEnum#LONG} or{@link OptionsTypeEnum#BOTH}
+     * @throws ClcException if option type is set and is not valid according to
+     * the enumeration.
      *
      * @since 1.1
      */
@@ -1152,6 +1151,41 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
                     .append(helpOpts);
         }
         sb.append(System.lineSeparator());
+    }
+
+    /**
+     * Generate a {@link GlobalConfiguration#GLOBAL_HELP_DEPRECATED} value; if
+     * there is no user-defined value present in the supplied configuration map,
+     * then deprecated help usage will be set to {@code true}; otherwise the
+     * user-defined option will be used.
+     *
+     * @param sb non-{@code null} builder to append to.
+     *
+     * @param config non-{@code null} configuration to check; may be empty.
+     * 
+     * @since 1.1
+     */
+    private void processHelpFormatterDeprecated(StringBuilder sb,
+            Map<String, String> config) {
+        if (!config.containsKey(GlobalConfiguration.GLOBAL_HELP_DEPRECATED)) {
+            // add default
+            sb.append(GlobalConfiguration.GLOBAL_HELP_DEPRECATED)
+                    .append(ClcParser.SPACE)
+                    .append(ClcParser.ASSIGNMENT)
+                    .append(ClcParser.SPACE)
+                    .append(ClcParser.TRUE)
+                    .append(System.lineSeparator());
+            clcMappings.put(GlobalConfiguration.GLOBAL_HELP_DEPRECATED,
+                    ClcParser.TRUE);
+        } else {
+            // user defined
+            sb.append(GlobalConfiguration.GLOBAL_HELP_DEPRECATED)
+                    .append(ClcParser.SPACE)
+                    .append(ClcParser.ASSIGNMENT)
+                    .append(ClcParser.SPACE)
+                    .append(config.get(GlobalConfiguration.GLOBAL_HELP_DEPRECATED))
+                    .append(System.lineSeparator());
+        }
     }
 
     /**

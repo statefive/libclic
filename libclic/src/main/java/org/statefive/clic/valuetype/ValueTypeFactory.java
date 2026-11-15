@@ -65,6 +65,8 @@ public class ValueTypeFactory {
 
     /**
      * Get the value type with the given name.
+     * 
+     * @param typeName non-{@code null} type name to get the value type for.
      *
      * @return non-{@code null} value type, if it has been registered;
      * {@code null} otherwise.
@@ -87,7 +89,8 @@ public class ValueTypeFactory {
     /**
      * Remove the specified type name.
      *
-     * @param typeName non-{@code null}
+     * @param typeName non-{@code null} type name associated with the value type
+     * to remove.
      *
      * @return the builder for that type if it is removed; {@code null}
      * otherwise.

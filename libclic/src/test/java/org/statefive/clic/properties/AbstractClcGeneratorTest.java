@@ -439,6 +439,28 @@ public class AbstractClcGeneratorTest {
      * AbstractConfigurationGenerator.
      */
     @Test
+    public void testGenerateConfigurationOverrideHelpFormatterDeprecated() throws Exception {
+        Map<String, String> config = new HashMap<>();
+        config.put(GlobalConfiguration.GLOBAL_HELP_DEPRECATED,
+                ClcParser.FALSE);
+        setFields(null, null, true, false, false);
+        String data = generator.generateConfiguration(
+                getBasicPropertyMap(), config);
+        String[] lines = data.split(System.lineSeparator());
+        boolean defined = isDefined(lines, GlobalConfiguration.GLOBAL_HELP_DEPRECATED,
+                ClcParser.FALSE);
+        if (!defined) {
+            fail("Expected to find overridden default value for '"
+                    + GlobalConfiguration.GLOBAL_HELP_DEPRECATED
+                    + "' but was not present.");
+        }
+    }
+
+    /**
+     * Test of getPropertyMappings method, of class
+     * AbstractConfigurationGenerator.
+     */
+    @Test
     public void testGenerateConfigurationOverrideHelpAutoUsage() throws Exception {
         Map<String, String> config = new HashMap<>();
         config.put(GlobalConfiguration.GLOBAL_HELP_AUTO_USAGE,

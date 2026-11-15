@@ -36,13 +36,13 @@ import java.util.Objects;
  * commands.
  *
  * <p>
- * Each command will have its own option and arguments configurations, however
- * commands cannot be declared with prefix arguments. As with top-level
- * (non-command) options, option configurations must be defined first, followed
- * by argument configurations (if present). Commands must be defined after
- * global options, and once declared, all {@code option.[config-name].*} and all
- * {@code args.[config-name].*} definitions will be attached to the specified
- * command until a new command definition is defined.
+ * Each command will have its own {@link OptionConfiguration}s and optional
+ * {@link ArgsConfiguration}s. As with top-level (non-command) options, option
+ * configurations must be defined first, followed by argument configurations (if
+ * present). Commands must be defined after global options, and once declared,
+ * all {@code option.[config-name].*} and all {@code args.[config-name].*}
+ * definitions will be attached to the specified command until a new command
+ * definition is defined.
  *
  * <p>
  * Commands are defined as follows:
@@ -53,11 +53,16 @@ import java.util.Objects;
  * </pre>
  *
  * <p>
+ * The command {@code usage} is used when invoking the {@code help} for each
+ * command. Usage data can also be padded with newlines like the help header
+ * specified in {@link GlobalConfiguration}.
+ *
+ * <p>
  * When defining sub-commands of other commands the command name must be the
  * full path from the parent using the forward slash {@code /} character to
  * separate command names, with no leading or trailing slashes in the command
  * path. That is, the first command should not be prefixed with a forward slash
- * and the last defined command should not be defined with a forward slass. For
+ * and the last defined command should not be defined with a forward slash. For
  * example, the following configuration declares 3 commands, {@code x},
  * {@code y} and {@code z} where {@code y} is a sub-command of {@code x} and
  * {@code z} is a sub-command of {@code y}:
@@ -66,28 +71,23 @@ import java.util.Objects;
  * command.name = x
  * command.usage = command x
  *
- * # command x options...
+ * # command x option configurations...
+ * # command x arg configurations...
  *
  * # define command y which is a child of command x:
  * command.name = x/y
  * command.usage = command y does the following...
  *
- * # command y options...
+ * # command y option configurations...
+ * # command y args configurations...
  *
  * # define command z which is a child of command y:
  * command.name = x/y/z
  * command.usage = command z is used to...
  *
- * # command z options...
+ * # command z option configurations...
+ * # command z args configurations...
  * </pre>
- *
- * <p>
- * The command {@code usage} is used when invoking the {@code help} for each
- * command.
- *
- * <p>
- * Usage data can also be padded with newlines like the help header specified in
- * {@link GlobalConfiguration}.
  */
 public class Command {
 
@@ -100,7 +100,7 @@ public class Command {
 
     /**
      * Command parent, if a nested command, {@code null} for commands defined at
-     * the root.
+     * the root/top-level.
      */
     private Command parent;
 
@@ -120,13 +120,15 @@ public class Command {
     private String usage;
 
     /**
-     * {@link OptionConfiguration} for this command; the key is the actual name
-     * part of the {@code option.<config-name>.*} declaration.
+     * {@link OptionConfiguration} for this command; the key is the actual
+     * configuration name part of the {@code option.<config-name>.*}
+     * declaration.
      */
     private final Map<String, OptionConfiguration> optionMap = new LinkedHashMap<>();
 
     /**
-     * Argument configurations.
+     * Argument configurations; the key is the actual configuration name part of
+     * the {@code args.<config-name>.*} declaration.
      */
     private final Map<String, ArgsConfiguration> argsMap = new LinkedHashMap<>();
 

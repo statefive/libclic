@@ -21,6 +21,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -370,6 +371,71 @@ public class ClcTest {
                 + " Submit escaped lines to System.out()"));
     }
 
+    /**
+     * Test that help format can be set to the latest (non-deprecated) help
+     * formatter.
+     */
+    @Test
+    public void testHelpDeprecatedFalse() throws Exception {
+        ConfigListener listener = new ConfigListener();
+        InputStream is = ClcParserTest.class.getResourceAsStream(
+                "/config/config_052_help_format_deprecated_false.clc");
+        Clc cliConfig = Clc.getInstance();
+        cliConfig.addOptionListener(listener);
+        String[] arguments = "--help".split(" ");
+
+        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        PrintStream ps = new PrintStream(os);
+        System.setOut(ps);
+        cliConfig.process(is, "UTF-8", arguments);
+        String output = os.toString("UTF8");
+        assertTrue(output.contains("foo_command"));
+        assertTrue(output.contains("Show some useful information, with some"
+                + " extra escaped lines"));
+        assertTrue(output.contains("Copyright Apache Software Foundation"
+                + " Submit escaped lines to System.out()"));
+        List<String> optionLines = getOptionSwitchLines(output);
+        // configuration defines options descending alphabetically; check that
+        // this is preserved:
+        assertTrue(optionLines.get(0).startsWith("--port"));
+        assertTrue(optionLines.get(1).startsWith("--host"));
+        assertTrue(optionLines.get(2).startsWith("--help"));
+        assertTrue(optionLines.get(3).startsWith("--fail"));
+        
+    }
+
+    /**
+     * Test that help format can be set to the latest (non-deprecated) help
+     * formatter, and that options are sorted alphabetically.
+     */
+    @Test
+    public void testHelpDeprecatedFalseOptionsSorted() throws Exception {
+        ConfigListener listener = new ConfigListener();
+        InputStream is = ClcParserTest.class.getResourceAsStream(
+                "/config/config_053_help_format_deprecated_false_sorted.clc");
+        Clc cliConfig = Clc.getInstance();
+        cliConfig.addOptionListener(listener);
+        String[] arguments = "--help".split(" ");
+
+        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        PrintStream ps = new PrintStream(os);
+        System.setOut(ps);
+        cliConfig.process(is, "UTF-8", arguments);
+        String output = os.toString("UTF8");
+        assertTrue(output.contains("foo_command"));
+        assertTrue(output.contains("Show some useful information, with some"
+                + " extra escaped lines"));
+        assertTrue(output.contains("Copyright Apache Software Foundation"
+                + " Submit escaped lines to System.out()"));
+        List<String> optionLines = getOptionSwitchLines(output);
+        // configuration defines options descending alphabetically, with sorted
+        // options will be ascending alphabetically:
+        assertTrue(optionLines.get(0).startsWith("--fail"));
+        assertTrue(optionLines.get(1).startsWith("--help"));
+        assertTrue(optionLines.get(2).startsWith("--host"));
+        assertTrue(optionLines.get(3).startsWith("--port"));
+    }
+    
     /**
      * Test that we can define different commands in the configuration.
      */
@@ -1608,5 +1674,25 @@ public class ClcTest {
             }
         }
         return result;
+    }
+    
+    /**
+     * Given the specified data, return all lines that, when leading white space
+     * is removed, begin with {@code --}.
+     * 
+     * @param output non-{@code null} output to obtain lines from.
+     * 
+     * @return a list of lines beginning with {@code --}; the empty list if
+     * there are no such lines.
+     */
+    private List<String> getOptionSwitchLines(String output) {
+        List<String> optionLines = new ArrayList<>();
+        String[] lines = output.split("\n");
+        for (String line : lines) {
+            if (line.trim().startsWith("--")) {
+                optionLines.add(line.trim());
+            }
+        }
+        return optionLines;
     }
 }

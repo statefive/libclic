@@ -40,40 +40,65 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.statefive.clic.properties.PropertiesBuilder;
 
 /**
- * The global configuration is the configuration for an entire file with at
- * least one {@link OptionConfiguration}. Option configurations will be
- * associated with the main application unless {@link Command}s are defined, in
- * which case all option configurations are associated with the {@link Command}
- * that precedes them. This means that all configurations must contain top-level
- * (non-command) options first (if present), succeeded in turn by different
- * commands as they are processed in the order that the commands are defined.
+ * The global configuration is the configuration for an entire command line
+ * configuration. The global configuration consists of the following main types
+ * of configuration, though global options can be defined in any order:
  *
  * <p>
+ * <ul>
+ * <li>A top-level (optional) {@code global.options.opts-type} that determines
+ * if options are short, long, both or a mix of short and long options (if not
+ * defined defaults to both short and long options);</li>
+ * <li>Global help options that define how help is formatted; and</li>
+ * <li>Global version options that determine how to include version information
+ * in help output.</li>
+ * </ul>
+ *
+ * <p>
+ * These global options must precede all {@link OptionConfiguration} and (if
+ * defined) all {@link ArgsConfiguration}s and {@link Command} definitions.
  * Lines beginning with &#35; are ignored. Each global configuration can only be
- * declared once; redeclaring a global option will produce an error.
+ * declared once; redeclaration of a global option will produce an error.
  *
  * <p>
  * Global configuration items are as follows - the global options beginning with
- * {@code HELP_} enable callers to print help linked to an option without any
- * code whatsoever (more on this below):
+ * {@code global.help} enable callers to print help linked to an option without
+ * any code whatsoever (more on this below), and global options beginning with
+ * {@code global.version} enable callers to add version-based options. These are
+ * discussed in the following sections:
  *
  * <ul>
  * <li>{@code global.options.opts-type=[GLOBAL_OPTIONS_OPTS_TYPE]}: where
- * {@code [GLOBAL_OPTIONS_OPTS_TYPE]} is one of {@code BOTH} where both short
- * and long options are used, specified as {@code [char]/[text]}, {@code SHORT}
- * where only short options are specified as a single character, {@code LONG}
- * where only long options are specified or {@code ANY} where options can be a
- * mix of short, long or long and short values. However,
- * {@code global.options.opts-type} is not strictly required so long as the
- * options specified are all consistent (although it aids readability for others
- * maintaining the file to implicitly define
- * {@code code global.options.opts-type});</li>
+ * {@code [GLOBAL_OPTIONS_OPTS_TYPE]} is one of:
+ * </li>
+ * <ul>
+ * <li>{@code BOTH} where both short and long options must be used;
+ * </li>
+ * <li>{@code SHORT} where only short options are specified as a single
+ * character;
+ * </li>
+ * <li>{@code LONG} where only long options are specified; or
+ * </li>
+ * <li>{@code ANY} where options can be a mix of short, long or long and short
+ * values.</li>
+ * </ul>
+ * The {@code global.options.opts-type} is optional and influences each defined
+ * option and what {@code opts} value they can have. If
+ * {@code global.options.opts-type} is not defined the parser will attempt to
+ * determine what options are used by looking at each individually defined
+ * option configuration. However, defining {@code global.options.opts-type} at
+ * the start of the configuration aids readability.
+ * </ul>
  *
+ * <p>
+ * Help-based global options are as followed:
+ *
+ * <ul>
  * <li>{@code global.help.option.name=[optionName]}: define an option named
  * {@code [optionName]} for help. It is optional whether to define any
  * help-based options; if none are defined, a short and/or long option will be
  * defined as {@code -h} and {@code --help} (respectively) with the text
- * {@link #DEFAULT_HELP_DESCRIPTION;</li>
+ * {@link DEFAULT_HELP_DESCRIPTION};</li>
  *
  * <li>{@code global.help.command.usage=[commandName]}: The command name is the
  * name of the command that will be printed when the "Usage: commandName..." is
@@ -88,6 +113,11 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * {@code [footerText]} is the text that will be displayed as the footer text
  * from an invocation to call for help to be printed. Like the header, the
  * command footer is optional.
+ * </li>
+ *
+ * <li>{@code global.help.format.deprecated}: if {@code true} use
+ * {@code commons-cli} deprecated help formatter, otherwise use the
+ * non-deprecated version;
  * </li>
  *
  * <li>{@code global.help.format.auto-usage}: Print all options along with the
@@ -114,7 +144,12 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * <li>{@code global.help.format.sort-options}: By default options are printed
  * in the order that they are defined. Setting this to {@code true} will sort
  * listed switches alphabetically;</li>
+ * </ul>
  *
+ * <p>
+ * Version-based global options are as followed:
+ *
+ * <ul>
  * <li>{@code global.version.name=[optionName]}: like the
  * {@code global.help.option.name} define an option named {@code [optionName]}
  * for version. It is optional whether to define any version-based options; if
@@ -130,7 +165,6 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * Implementation-Version: 1.2.3}, then giving the version option text as
  * {@code Version ${manifest:Implementation-Version}} then the text of the
  * version information will be "Version 1.2.3"</li>
- *
  * </ul>
  *
  * In all cases, lines may be escaped; escaped lines must end in a trailing
@@ -139,8 +173,8 @@ import org.statefive.clic.properties.PropertiesBuilder;
  *
  * <pre>
  * global.help.command.header=Show some useful information, \
- * with some extra escaped lines. \
- * Also, there's some extra information here about the command.
+ *   with some extra escaped lines. \
+ *   Also, there's some extra information here about the command.
  * </pre>
  *
  * Note in the above example the spaces before the backslashes - this is so
@@ -182,8 +216,8 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * <p>
  * Regardless of how the lines are escaped with regard to the number of
  * characters per line, this will not affect the CLI help output since the CLI
- * null {@link HelpFormatter} will format this according to the API rules for line
- * sizes.
+ * null {@link HelpFormatter} will format this according to the API rules for
+ * line sizes.
  *
  * <p>
  * For example, by adding the following global options to the start of the
@@ -250,7 +284,7 @@ public class GlobalConfiguration {
 
     /**
      * Default help description.
-     * 
+     *
      * @since 1.1
      */
     public static final String DEFAULT_HELP_DESCRIPTION = "Print this help then exit.";
@@ -272,7 +306,7 @@ public class GlobalConfiguration {
 
     /**
      * Default version description.
-     * 
+     *
      * @since 1.1
      */
     public static final String DEFAULT_VERSION_DESCRIPTION = "Print version then exit.";
@@ -336,8 +370,18 @@ public class GlobalConfiguration {
      * Declaration for the help option configuration name (e.g.
      * {@code option.help} that is defined in the {@link OptionConfiguration}
      * such that when that CLI option is invoked, help will be printed.
+     *
+     * @deprecated since 1.1; use {@link #GLOBAL_HELP_CONFIG_NAME}.
      */
     public static final String GLOBAL_HELP_OPTION_NAME = "global.help.option.name";
+
+    /**
+     * Determine whether to use {@code commons-cli} deprecated help formatter or
+     * the latest (non-deprecated) formatter.
+     *
+     * @since 1.1
+     */
+    public static final String GLOBAL_HELP_DEPRECATED = "global.help.format.deprecated";
 
     /**
      * Boolean value used to determine if to supply auto-usage details about the
@@ -366,7 +410,9 @@ public class GlobalConfiguration {
     public static final String GLOBAL_HELP_FORMAT_WIDTH_FROM_ENV = "global.help.format.width-from-env";
 
     /**
-     * Whether to sort options alphabetically.
+     * Whether to sort options alphabetically; no effect if
+     * {@link GlobalConfiguration#GLOBAL_HELP_DEPRECATED} is set to {@code true}
+     * since the deprecated help always sorts options.
      */
     public static final String GLOBAL_HELP_FORMAT_SORT_OPTIONS = "global.help.format.sort-options";
 
@@ -459,6 +505,13 @@ public class GlobalConfiguration {
     private String versionOptionLong;
 
     /**
+     * Whether to use deprecated help formatter; defaults to {@code true}.
+     *
+     * @since 1.1
+     */
+    private boolean helpFormatterDeprecated = true;
+
+    /**
      * Help auto usage.
      */
     private boolean helpAutoUsage = false;
@@ -518,8 +571,8 @@ public class GlobalConfiguration {
     private final CommandRoot commandRoot = new CommandRoot();
 
     /**
-     * Adapted from
-     * {@link https://stackoverflow.com/questions/11306811/how-to-get-the-caller-class-in-java}.
+     * Get the caller class name. Adapted from
+     * <a href="https://stackoverflow.com/questions/11306811/how-to-get-the-caller-class-in-java"/>https://stackoverflow.com/questions/11306811/how-to-get-the-caller-class-in-java</a>.
      *
      * @return the caller class name if it could be determined.
      *
@@ -678,6 +731,18 @@ public class GlobalConfiguration {
      */
     public void setParseSubstitutions(boolean parseSubstitutions) {
         this.parseSubstitutions = parseSubstitutions;
+    }
+
+    /**
+     * Determine whether to use the deprecated help formatter.
+     *
+     * @return {@code true} if help formatter should use the deprecated
+     * formatter; {@code false} otherwise.
+     *
+     * @since 1.1
+     */
+    public boolean isHelpFormatterDeprecated() {
+        return helpFormatterDeprecated;
     }
 
     /**
@@ -1215,8 +1280,8 @@ public class GlobalConfiguration {
     /**
      * Parse the option type.
      *
-     * @param data data containing the option type - one of null null     {@link OptionsTypeEnum#SHORT}, {@link #OptionsTypeEnum#LONG},
-     * {@link OptionsTypeEnum#BOTH} or {@link #OptionsTypeEnum#ANY}.
+     * @param data data containing the option type - any valid
+     * {@link OptionsTypeEnum} enumeration.
      *
      * @throws ClcException if the global options type has already been set, or
      * if the options type did not match a known type.
@@ -1239,6 +1304,20 @@ public class GlobalConfiguration {
      * Parses global configurations that begin with {@code global.help}.
      *
      * @param line non-{@code null} line to parse.
+     *
+     * @throws ClcException if any of the following conditions is met:
+     *
+     * <p>
+     * <li>global help has already been defined;</li>
+     * <li>if any global help options are defined but global help is not itself
+     * defined;</li>
+     * <li>if global help options are defined more than once </li>
+     * <li>if {@link GlobalConfiguration#GLOBAL_HELP_FORMAT_COLUMN_SPACING},
+     * {@link GlobalConfiguration#GLOBAL_HELP_FORMAT_LEFT_PAD} or
+     * {@link GlobalConfiguration#GLOBAL_HELP_FORMAT_WIDTH} are not valid
+     * integers; or</li>
+     * <li>If the given defined option is not a recognised option</li>
+     * </p>
      */
     private void parseHelp(final String line) throws ClcException {
         String[] data = line.split("=");
@@ -1286,6 +1365,9 @@ public class GlobalConfiguration {
                             data[1].trim(), null);
                     helpOptionShort = options.getLeft();
                     helpOptionLong = options.getRight();
+                    break;
+                case GlobalConfiguration.GLOBAL_HELP_DEPRECATED:
+                    helpFormatterDeprecated = Boolean.parseBoolean(data[1].trim());
                     break;
                 case GlobalConfiguration.GLOBAL_HELP_AUTO_USAGE:
                     helpAutoUsage = Boolean.parseBoolean(data[1].trim());
@@ -1335,6 +1417,10 @@ public class GlobalConfiguration {
      * Parses global configurations that begin with {@code global.version}.
      *
      * @param line non-{@code null} line to parse.
+     *
+     * @throws ClcException if global version has already been defined, or any
+     * global version options are redefined, or if the option is an unknown
+     * global version option.
      */
     private void parseVersion(final String line) throws ClcException {
         String[] data = line.split("=");

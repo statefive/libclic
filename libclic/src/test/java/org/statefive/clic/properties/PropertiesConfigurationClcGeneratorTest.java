@@ -78,7 +78,7 @@ public class PropertiesConfigurationClcGeneratorTest {
                 lineSet.add(line);
             }
         }
-        assertEquals(20, lineSet.size());
+        assertEquals(21, lineSet.size());
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet);
         PropertiesTestHelper.hasDefaultConfigComments(lineSet);
         PropertiesTestHelper.hasConfigOpts(lineSet, "host-name");
@@ -112,7 +112,7 @@ public class PropertiesConfigurationClcGeneratorTest {
         }
         Set<String> skip = new HashSet<>();
         skip.add(GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = false");
-        assertEquals(20, lineSet.size());
+        assertEquals(21, lineSet.size());
         PropertiesTestHelper.containsProperty(lineData,
                 GlobalConfiguration.GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = true");
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet, skip);
@@ -458,7 +458,7 @@ public class PropertiesConfigurationClcGeneratorTest {
         }
         Set<String> skip = new HashSet<>();
         skip.add(GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = false");
-        assertEquals(20, lineSet.size());
+        assertEquals(21, lineSet.size());
         PropertiesTestHelper.containsProperty(lineData,
                 GlobalConfiguration.GLOBAL_HELP_FORMAT_SORT_OPTIONS + " = true");
         PropertiesTestHelper.hasDefaultHelpConfigOptions(lineSet, skip);

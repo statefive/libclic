@@ -546,47 +546,68 @@ public class Clc implements ArgsListener, CommandArgsListener {
     }
 
     /**
-     * Help will be printed before any other options are process; callers must
+     * Help will be printed before any other options are processed; callers must
      * decide what to do when the {@link OptionListener} is updated.
+     *
+     * <p>
+     * The help output will be dependant on the setting for which formatter was
+     * defined in the global configuration; by default the deprecated
+     * {@code commons-cli} formatter will be used. The choice of formatter is
+     * determined by a loaded configuration and the value read from the global
+     * configuration {@link GlobalConfiguration#GLOBAL_HELP_DEPRECATED}.
+     *
+     * <p>
+     * Using non-deprecated help was introduced in 1.1; previous versions use
+     * the deprecated version. This is for historical purposes: The original
+     * help format output preserved caller newlines in help header and footer
+     * data, meaning complex help output could be preserved and appear
+     * meaningful to users; by contrast, the non-deprecated help output
+     * 'gobbles' newlines and mangles output so all newlines are removed,
+     * leading to difficult-to-read output.
      *
      * <p>
      * Underneath the hood, the {@link HelpFormatter} is used to print help -
      * for the help to contain informative information, see
      * {@link GlobalConfiguration} on how global options can be set to inform
      * the user of values to define in order to create a valid help listing.
+     *
+     * @throws IllegalArgumentException if non-deprecated help is being used and
+     * help cannot be generated due to an {@code IOException}.
      */
     public void printHelp() {
-        HelpFormatter formatter = new HelpFormatter();
         String header = globalConfig.getHelpCommandHeader();
         PrintWriter pw = new PrintWriter(System.out);
-        formatter.printHelp(pw, globalConfig.getHelpWidth(),
-                globalConfig.getHelpCommandName(),
-                StringEscapeUtils.unescapeJava(header), options,
-                globalConfig.getHelpLeftPad(), 2,
-                globalConfig.getHelpCommandFooter(), globalConfig.isHelpAutoUsage());
+        if (globalConfig.isHelpFormatterDeprecated()) {
+            HelpFormatter formatter = new HelpFormatter();
+            formatter.printHelp(pw, globalConfig.getHelpWidth(),
+                    globalConfig.getHelpCommandName(),
+                    StringEscapeUtils.unescapeJava(header), options,
+                    globalConfig.getHelpLeftPad(), 2,
+                    globalConfig.getHelpCommandFooter(), globalConfig.isHelpAutoUsage());
+        } else {
+            TextHelpAppendable textHelpAppendable = getTextHelpAppendible();
+            org.apache.commons.cli.help.HelpFormatter formatter = org.apache.commons.cli.help.HelpFormatter.builder()
+                    .setHelpAppendable(textHelpAppendable)
+                    .setShowSince(false).get();
+            try {
+                if (globalConfig.isHelpSortOptions()) {
+                    formatter.printHelp(globalConfig.getHelpCommandName(),
+                            StringEscapeUtils.unescapeJava(header),
+                            formatter.sort(options), globalConfig.getHelpCommandFooter(),
+                            globalConfig.isHelpAutoUsage());
+                } else {
+                    formatter.printHelp(globalConfig.getHelpCommandName(),
+                            StringEscapeUtils.unescapeJava(header),
+                            options, globalConfig.getHelpCommandFooter(),
+                            globalConfig.isHelpAutoUsage());
+                }
+            } catch (IOException ex) {
+                throw new IllegalArgumentException("Could not create help output: "
+                        + ex.getMessage());
+
+            }
+        }
         pw.flush();
-        // print help, then quit
-//        TextHelpAppendable textHelpAppendable = getTextHelpAppendible();
-//        HelpFormatter formatter = HelpFormatter.builder()
-//                .setHelpAppendable(textHelpAppendable)
-//                .setShowSince(false).get();
-//        String header = globalConfig.getHelpCommandHeader();
-//        try {
-//            if (globalConfig.isHelpSortOptions()) {
-//                formatter.printHelp(globalConfig.getHelpCommandName(),
-//                        StringEscapeUtils.unescapeJava(header),
-//                        formatter.sort(options), globalConfig.getHelpCommandFooter(),
-//                        globalConfig.isHelpAutoUsage());
-//            } else {
-//                formatter.printHelp(globalConfig.getHelpCommandName(),
-//                        StringEscapeUtils.unescapeJava(header),
-//                        options, globalConfig.getHelpCommandFooter(),
-//                        globalConfig.isHelpAutoUsage());
-//            }
-//        } catch (IOException ex) {
-//            throw new IllegalArgumentException("Could not create help output: "
-//                    + ex.getMessage());
-//        }
     }
 
     /**
@@ -856,8 +877,9 @@ public class Clc implements ArgsListener, CommandArgsListener {
     }
 
     /**
-     * Get the appendible text help; if {@link #ENV_MAX_COLUMNS} is set by the
-     * environment, this will be the width of the help.
+     * Get the appendible text help for the column spacing, left pad and help
+     * width; if {@link #ENV_MAX_COLUMNS} is set by the environment, this will
+     * be the width of the help.
      *
      * @return non-{@code null} appendible text help.
      */
