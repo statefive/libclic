@@ -106,7 +106,7 @@ import org.statefive.clic.properties.PropertiesBuilder;
  *
  * <p>
  * Global help options are as follows:
- * 
+ *
  * <ul>
  * <li>{@code global.help.config.name=[configName]}: define a configuration name
  * {@code [configName]} for help. It is optional whether to define any
@@ -170,16 +170,17 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * do not want to define version, they don't have to:
  *
  * <ul>
- * <li>{@code global.version.name=[optionName]}: like the
- * {@code global.help.config.name} define an option named {@code [optionName]}
- * for version. It is optional whether to define any version-based options; if
- * none are defined, a short and/or long option will be defined as {@code -v}
- * and {@code --version} (respectively) with the text
+ * <li>{@code global.version.name=[configName]}: like the
+ * {@code global.help.config.name} define an option named {@code [configName]}
+ * for version. It is optional whether to define any configurations for
+ * version-based options; if none are defined, a short and/or long option will
+ * be defined as {@code -v} and {@code --version} (respectively) with the text
  * {@link #DEFAULT_VERSION_DESCRIPTION}</li>
  *
  * <li>{@code global.version.text=[versionText]}: The text to display when
- * printing the version. Dynamic entries can be read from the manifest file
- * {@code META-INF/MANIFEST.MF} by supplying the value
+ * printing the version. Can either be plain text or defined as a dynamic entry
+ * read from the manifest file. Dynamic entries can be read from the manifest
+ * file {@code META-INF/MANIFEST.MF} by supplying the value
  * {@code ${manifest:<MANIFEST-KEY>}} where {@code <MANIFFEST-KEY>} is a
  * manifest entry. For example if the manifest file contains an entry with {@code
  * Implementation-Version: 1.2.3}, then giving the version option text as
@@ -260,7 +261,7 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * </pre>
  *
  * <p>
- * ... When invoking {@code --get-ssome-help} or {@code -h} via the {@link Clc}:
+ * ... When invoking {@code --get-some-help} or {@code -h} via the {@link Clc}:
  *
  * <pre>
  * InputStream is = ConfigurationParserTest.class.getResourceAsStream("opt.config");
@@ -289,12 +290,6 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * Callers are required to decide what to do when help is invoked in this
  * manner; typically, in the {@link OptionListener}, callers will check for the
  * call to help and then exit gracefully.
- *
- * <p>
- * The {@code HELP_} global configuration options are not mandatory and are
- * there for convenience; however, configuration creators can omit these if they
- * wish to define their own help (in which case, the {@link OptionListener} must
- * cater for the call to help).
  *
  */
 public class GlobalConfiguration {
@@ -406,12 +401,14 @@ public class GlobalConfiguration {
      * {@link OptionConfiguration} such that when that CLI option is invoked,
      * help will be printed. Only used to override defaults if other values are
      * required than the ones provided out-of-the-box.
+     *
+     * @since 1.1
      */
     public static final String GLOBAL_HELP_CONFIG_NAME = "global.help.config.name";
 
     /**
      * Determine whether to use {@code commons-cli} deprecated help formatter or
-     * the latest (non-deprecated) formatter.
+     * the latest (non-deprecated) formatter; {@code true} or {@code false}.
      *
      * @since 1.1
      */
@@ -419,7 +416,9 @@ public class GlobalConfiguration {
 
     /**
      * Boolean value used to determine if to supply auto-usage details about the
-     * different options available.
+     * different options available, {@code true} or {@code false}; only used
+     * with non-deprecated help format, no effect when using the deprecated help
+     * formatter.
      */
     public static final String GLOBAL_HELP_AUTO_USAGE = "global.help.format.auto-usage";
 
@@ -444,9 +443,11 @@ public class GlobalConfiguration {
     public static final String GLOBAL_HELP_FORMAT_WIDTH_FROM_ENV = "global.help.format.width-from-env";
 
     /**
-     * Whether to sort options alphabetically; no effect if
-     * {@link GlobalConfiguration#GLOBAL_HELP_DEPRECATED} is set to {@code true}
-     * since the deprecated help always sorts options.
+     * Whether to sort options alphabetically, {@code true} or {@code false}; no
+     * effect if {@link GlobalConfiguration#GLOBAL_HELP_DEPRECATED} is set to
+     * {@code true} since the deprecated help always sorts options. For the
+     * non-deprecated formatter options will be supplied in the order they are
+     * defined in the configuration unless overridden using this option.
      */
     public static final String GLOBAL_HELP_FORMAT_SORT_OPTIONS = "global.help.format.sort-options";
 
