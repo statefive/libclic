@@ -27,7 +27,7 @@ global.help.command.header=Run the specified command. Command options are:\
 
 global.help.command.footer=Copyright www.statefive.org.
 
-global.help.option.name=help
+global.help.config.name=help
 
 option.help.opts=h/help
 option.help.description=Print this help then exit.

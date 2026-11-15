@@ -91,37 +91,53 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * </ul>
  *
  * <p>
- * Help-based global options are as followed:
+ * Help-based global options are are optional according to the following rules
+ * (note that {@link GlobalConfiguration#GLOBAL_HELP_CONFIG_NAME} has replaced
+ * the deprecated {@link GlobalConfiguration#GLOBAL_HELP_OPTION_NAME}):
  *
+ * <p>
+ * <ol>
+ * <li>If {@code global.help.config.name} is not defined, then none of the
+ * options can be used and it is up to callers to define their own help;</li>
+ * <li>If {@code global.help.config.name} is defined, then
+ * {@code global.help.command.usage} must also be defined; all other global
+ * help-based options after that are optional.</li>
+ * </ol>
+ *
+ * <p>
+ * Global help options are as follows:
+ * 
  * <ul>
- * <li>{@code global.help.option.name=[optionName]}: define an option named
- * {@code [optionName]} for help. It is optional whether to define any
+ * <li>{@code global.help.config.name=[configName]}: define a configuration name
+ * {@code [configName]} for help. It is optional whether to define any
  * help-based options; if none are defined, a short and/or long option will be
  * defined as {@code -h} and {@code --help} (respectively) with the text
- * {@link DEFAULT_HELP_DESCRIPTION};</li>
+ * {@link DEFAULT_HELP_DESCRIPTION}. Callers can override the default options
+ * and description by adding option configurations with the defined
+ * configuration name;</li>
  *
  * <li>{@code global.help.command.usage=[commandName]}: The command name is the
  * name of the command that will be printed when the "Usage: commandName..." is
  * printed from a call to invoking the help option;</li>
  *
  * <li>{@code global.help.command.header=[headerText]}: where
- * {@code [headerText]} is the text that will be displayed as the header text
- * from an invocation to call for help to be printed. The command header is
- * optional; and</li>
+ * {@code [headerText]} is the text that will be displayed prior to any help
+ * options being displayed;</li>
  *
  * <li>{@code global.help.command.footer=[footerText]}: where
- * {@code [footerText]} is the text that will be displayed as the footer text
- * from an invocation to call for help to be printed. Like the header, the
- * command footer is optional.
+ * {@code [footerText]} is the text that will be displayed after help options
+ * have been printed;
  * </li>
  *
  * <li>{@code global.help.format.deprecated}: if {@code true} use
  * {@code commons-cli} deprecated help formatter, otherwise use the
- * non-deprecated version;
+ * non-deprecated version. Defaults to {@code true} i.e. deprecated help is the
+ * default;
  * </li>
  *
  * <li>{@code global.help.format.auto-usage}: Print all options along with the
- * command name;
+ * command name. Only available when using the non-deprecated help - callers
+ * using deprecated help are required to print options if required;
  * </li>
  *
  * <li>{@code global.help.format.column-spacing}: Column spacing applied to
@@ -143,15 +159,19 @@ import org.statefive.clic.properties.PropertiesBuilder;
  *
  * <li>{@code global.help.format.sort-options}: By default options are printed
  * in the order that they are defined. Setting this to {@code true} will sort
- * listed switches alphabetically;</li>
+ * listed switches alphabetically. No effect when using deprecated help as
+ * options are sorted by default. For callers using non-deprecated help options
+ * will be presented in the order they are defined in the configuration unless
+ * this option is set;</li>
  * </ul>
  *
  * <p>
- * Version-based global options are as followed:
+ * Version-based global options are as follows, though are optional; if callers
+ * do not want to define version, they don't have to:
  *
  * <ul>
  * <li>{@code global.version.name=[optionName]}: like the
- * {@code global.help.option.name} define an option named {@code [optionName]}
+ * {@code global.help.config.name} define an option named {@code [optionName]}
  * for version. It is optional whether to define any version-based options; if
  * none are defined, a short and/or long option will be defined as {@code -v}
  * and {@code --version} (respectively) with the text
@@ -226,16 +246,21 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * <pre>
  * # The following definition implies there must be an option.showHelp option
  * # defined in the options following these global definitions:
- * global.help.option.name=showHelp
- * global.help.command.usage=writeData
- * global.help.command.header=Write the specified text to the specified file. If the \
+ * global.help.config.name = showHelp
+ * global.help.command.usage = writeData
+ * global.help.command.header = Write the specified text to the specified file. If the \
  * options contain spaces or special characters, supply the arguments in \
  * double quotes.
- * global.help.command.footer=Copyleft Foo, Bar &amp; Baz International.
+ * global.help.command.footer = Copyleft Foo, Bar &amp; Baz International.
+ *
+ * # Overridden help configuration options - 'showHelp' is the configuration
+ * # name:
+ * option.showHelp.opts = H/get-some-help
+ * option.showHelp.description = Print help information.
  * </pre>
  *
  * <p>
- * ... When invoking {@code --help} or {@code -h} via the {@link Clc}:
+ * ... When invoking {@code --get-ssome-help} or {@code -h} via the {@link Clc}:
  *
  * <pre>
  * InputStream is = ConfigurationParserTest.class.getResourceAsStream("opt.config");
@@ -252,11 +277,11 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * usage: writeData
  * Write the specified text to the specified file. If the options contain
  * spaces or special characters, supply the arguments in double quotes.
- *  -f,--file &lt;file&gt;   File to write to.
- *  -h,--help          Print this help then quit.
- *  -o,--overwrite     If set, write over the existing file; otherwise,
- *                     append to the file.
- *  -t,--text &lt;text&gt;   Text to write to the file.
+ *  -f,--file &lt;file&gt;     File to write to.
+ *  -H,--get-some-help   Print help information.
+ *  -o,--overwrite       If set, write over the existing file; otherwise,
+ *                       append to the file.
+ *  -t,--text &lt;text&gt;     Text to write to the file.
  * Copyleft Foo, Bar &amp; Baz International.
  * </pre>
  *
@@ -374,6 +399,15 @@ public class GlobalConfiguration {
      * @deprecated since 1.1; use {@link #GLOBAL_HELP_CONFIG_NAME}.
      */
     public static final String GLOBAL_HELP_OPTION_NAME = "global.help.option.name";
+
+    /**
+     * Declaration for the help option configuration name (e.g.
+     * {@code option.[config-name]} that is defined in the
+     * {@link OptionConfiguration} such that when that CLI option is invoked,
+     * help will be printed. Only used to override defaults if other values are
+     * required than the ones provided out-of-the-box.
+     */
+    public static final String GLOBAL_HELP_CONFIG_NAME = "global.help.config.name";
 
     /**
      * Determine whether to use {@code commons-cli} deprecated help formatter or
@@ -1327,12 +1361,21 @@ public class GlobalConfiguration {
                         + " has already been defined.");
             }
             helpOptionName = makeSubstitutions(data[1].trim());
+        } else if (GLOBAL_HELP_CONFIG_NAME.equals(data[0].trim())) {
+            if (helpOptionName != null) {
+                throw new ClcException(GLOBAL_HELP_CONFIG_NAME
+                        + " has already been defined.");
+            }
+            helpOptionName = makeSubstitutions(data[1].trim());
         } else {
             if (helpOptionName == null) {
                 throw new ClcException("Global help definition "
-                        + data[0].trim() + " must come after "
-                        + GLOBAL_HELP_OPTION_NAME + ", but no such definition"
-                        + " exists.");
+                        + data[0].trim() + " must come after either "
+                        + GLOBAL_HELP_OPTION_NAME + " or "
+                        + GLOBAL_HELP_CONFIG_NAME + ", but no such definition"
+                        + " exists. Callers should prefer using "
+                        + GLOBAL_HELP_CONFIG_NAME + " as " + GLOBAL_HELP_OPTION_NAME
+                        + " is deprecated.");
             }
             switch (data[0].trim()) {
                 case GLOBAL_HELP_COMMAND_NAME:

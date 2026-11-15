@@ -15,7 +15,7 @@
 # 
 global.options.opts-type=BOTH
 
-global.help.option.name=help
+global.help.config.name=help
 
 global.help.command.usage=foobar
 

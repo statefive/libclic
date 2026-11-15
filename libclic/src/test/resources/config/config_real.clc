@@ -19,15 +19,15 @@ global.help.command.header=Print the MD5 of the specified file, checking if it i
     equal to the specified MD5 string.
 global.help.command.footer=Copyright 2019 Apache Software Foundation.
 
-# Implementors do not need to define global.help.option.name - they can 
+# Implementors do not need to define global.help.config.name - they can 
 # 
 # The name must:
 #   - match the option.[name] option configuration. For example, if 
-#     global.help.option.name is defined as 'help' (not including apostrophes), then
+#     global.help.config.name is defined as 'help' (not including apostrophes), then
 #     there must also be an option definition named 'option.help';
 #   - option.[name] hasArg must be false;
 # 
-global.help.option.name=help
+global.help.config.name=help
 
 option.help.opts=h/help
 option.help.hasArg=false

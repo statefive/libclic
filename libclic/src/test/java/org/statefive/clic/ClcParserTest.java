@@ -524,21 +524,64 @@ public class ClcParserTest {
      * exception.
      */
     @Test
-    public void testParseInputStreamHelpOptionNameDefinedTwice() throws Exception {
+    public void testParseInputStreamHelpConfigNameDefinedTwice() throws Exception {
         ClcParser configParser = new ClcParser();
         InputStream is = ClcParserTest.class.getResourceAsStream(
-                "/config/config_028_help_option_defined_twice.clc");
+                "/config/config_028_help_config_defined_twice.clc");
         try {
             configParser.parse(is, "UTF-8");
             fail("Expected exception.");
         } catch (ClcException ex) {
-            System.out.println(ex.getMessage());
+            assertTrue(ex.getMessage().contains(
+                    GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME
+                    + " has already been defined."));
+        }
+    }
+
+    /**
+     * Test that an option that is redefined later in the file throws an
+     * exception (deprecated version).
+     */
+    @Test
+    public void testParseInputStreamHelpOptionNameDefinedTwice() throws Exception {
+        ClcParser configParser = new ClcParser();
+        InputStream is = ClcParserTest.class.getResourceAsStream(
+                "/config/config_054_help_option_defined_twice.clc");
+        try {
+            configParser.parse(is, "UTF-8");
+            fail("Expected exception.");
+        } catch (ClcException ex) {
             assertTrue(ex.getMessage().contains(
                     GlobalConfiguration.GLOBAL_HELP_OPTION_NAME
                     + " has already been defined."));
         }
     }
 
+    /**
+     * Test that an exception is thrown when other global help options are
+     * defined before global.help.config.name.
+     */
+    @Test
+    public void testParseInputStreamHelpConfigNameDefinedAfterOtherGlobalHelpOptions() throws Exception {
+        ClcParser configParser = new ClcParser();
+        InputStream is = ClcParserTest.class.getResourceAsStream(
+                "/config/config_055_config_name_defined_after_other_global_help_options.clc");
+        try {
+            configParser.parse(is, "UTF-8");
+            fail("Expected exception.");
+        } catch (ClcException ex) {
+            assertTrue(ex.getMessage().contains("Global help definition "
+                    + GlobalConfiguration.GLOBAL_HELP_SWITCH_OPTS
+                    + " must come after either "
+                    + GlobalConfiguration.GLOBAL_HELP_OPTION_NAME
+                    + " or " + GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME
+                    + ", but no such definition exists. Callers should prefer"
+                    + " using " + GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME
+                    + " as " + GlobalConfiguration.GLOBAL_HELP_OPTION_NAME
+                    + " is deprecated."));
+        }
+    }
+    
     /**
      * Test that an option that is redefined later in the file throws an
      * exception.

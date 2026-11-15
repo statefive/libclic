@@ -573,17 +573,17 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpOptionName() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        config.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         config.put("option.get-some-help.opts", "get-some-help");
         config.put("option.get-some-help.description", "This is what you want, this is what you get");
         setFields(null, null, true, false, false);
         String data = generator.generateConfiguration(
                 getBasicPropertyMap(), config);
         String[] lines = data.split(System.lineSeparator());
-        boolean defined = isDefined(lines, GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        boolean defined = isDefined(lines, GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         if (!defined) {
             fail("Expected to find overridden default value for '"
-                    + GlobalConfiguration.GLOBAL_HELP_OPTION_NAME + "' but was not present.");
+                    + GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME + "' but was not present.");
         }
     }
 
@@ -594,7 +594,7 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpOptions() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        config.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         config.put("option.get-some-help.opts", "get-some-help");
         config.put("option.get-some-help.description",
                 "This is what you want, this is what you get");
@@ -638,7 +638,7 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpOptionsThrowsException() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        config.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         config.put("option.get-some-help-x.opts", "get-some-help");
         try {
             setFields(null, null, true, false, false);
@@ -658,7 +658,7 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpDescriptionThrowsException() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        config.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         config.put("option.get-some-help.opts", "get-some-help");
         config.put("option.get-some-help-x.descripton", "Complex description here");
         try {
@@ -679,7 +679,7 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpDescription() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME, "get-some-help");
+        config.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME, "get-some-help");
         config.put("option.get-some-help.opts", "get-some-help");
         config.put("option.get-some-help.description",
                 "This is what you want, this is what you get");

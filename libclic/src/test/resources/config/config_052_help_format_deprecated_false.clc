@@ -14,7 +14,7 @@
 # limitations under the License.
 # 
 
-global.help.option.name = help
+global.help.config.name = help
 # When help is invoked, will print "Usage: foo" plus the rest of the options:
 global.help.command.usage = foo_command
 global.help.format.deprecated = false

@@ -25,7 +25,7 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.rules.TestName;
-import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_OPTION_NAME;
+import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_SWITCH_OPTS;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_OPTIONS_OPTS_TYPE;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_VERSION_SWITCH_OPTS;
@@ -574,7 +574,7 @@ public class GlobalConfigurationTest {
      * @return
      */
     private String generateHelpOptionName() {
-        return GLOBAL_HELP_OPTION_NAME + "=showHelp\n";
+        return GLOBAL_HELP_CONFIG_NAME + "=showHelp\n";
     }
 
     /**

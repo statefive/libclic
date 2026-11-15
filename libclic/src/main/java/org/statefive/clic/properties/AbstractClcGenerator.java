@@ -1530,7 +1530,7 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
     }
 
     /**
-     * Generate a {@link GlobalConfiguration#GLOBAL_HELP_OPTION_NAME} value; if
+     * Generate a {@link GlobalConfiguration#GLOBAL_HELP_CONFIG_NAME} value; if
      * there is no user-defined value present in the supplied configuration map,
      * a default value will be added to the given builder; otherwise the
      * user-defined option will be used.
@@ -1545,25 +1545,25 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
     private String processHelpCommandOptionName(StringBuilder sb,
             Map<String, String> config) {
         String helpOptionNameOverride = null;
-        if (!config.containsKey(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME)) {
+        if (!config.containsKey(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME)) {
             // add default
-            sb.append(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME)
+            sb.append(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME)
                     .append(ClcParser.SPACE)
                     .append(ClcParser.ASSIGNMENT)
                     .append(ClcParser.SPACE)
                     .append(GlobalConfiguration.GLOBAL_HELP_OPTION_LONG_DEFAULT)
                     .append(System.lineSeparator());
-            clcMappings.put(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME,
+            clcMappings.put(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME,
                     GlobalConfiguration.GLOBAL_HELP_OPTION_LONG_DEFAULT);
         } else {
             // user defined
-            sb.append(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME)
+            sb.append(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME)
                     .append(ClcParser.SPACE)
                     .append(ClcParser.ASSIGNMENT)
                     .append(ClcParser.SPACE)
-                    .append(config.get(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME))
+                    .append(config.get(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME))
                     .append(System.lineSeparator());
-            helpOptionNameOverride = config.get(GlobalConfiguration.GLOBAL_HELP_OPTION_NAME);
+            helpOptionNameOverride = config.get(GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME);
         }
         return helpOptionNameOverride;
     }

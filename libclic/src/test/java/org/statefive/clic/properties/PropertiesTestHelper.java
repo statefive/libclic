@@ -43,7 +43,7 @@ import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_LEFT_PAD
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_SORT_OPTIONS;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_WIDTH;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_WIDTH_FROM_ENV;
-import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_OPTION_NAME;
+import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_SWITCH_OPTS;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_OPTIONS_OPTS_TYPE;
 import org.statefive.clic.valuetype.ValueType;
@@ -133,7 +133,7 @@ public class PropertiesTestHelper {
         Map<String, String> properties = new HashMap<>();
         StringBuilder sb = new StringBuilder();
         properties.put(GLOBAL_OPTIONS_OPTS_TYPE, OptionsTypeEnum.LONG.name());
-        properties.put(GLOBAL_HELP_OPTION_NAME, "help");
+        properties.put(GLOBAL_HELP_CONFIG_NAME, "help");
         properties.put(GLOBAL_HELP_COMMAND_NAME, "Default generated property help.");
         properties.put(GLOBAL_HELP_COMMAND_HEADER, "Auto-generated content.");
         properties.put(GLOBAL_HELP_COMMAND_FOOTER, "End of auto-generated content.");
@@ -212,8 +212,8 @@ public class PropertiesTestHelper {
         if (!config.contains(GLOBAL_HELP_COMMAND_FOOTER + " = End of auto-generated content.") && !skip.contains(GLOBAL_HELP_COMMAND_FOOTER + " = End of auto-generated content.")) {
             throw new Exception("Missing default configuration: " + GLOBAL_HELP_COMMAND_FOOTER + " = End of auto-generated content.");
         }
-        if (!config.contains(GLOBAL_HELP_OPTION_NAME + " = help") && !skip.contains(GLOBAL_HELP_OPTION_NAME + " = help")) {
-            throw new Exception("Missing default configuration: " + GLOBAL_HELP_OPTION_NAME + " = help");
+        if (!config.contains(GLOBAL_HELP_CONFIG_NAME + " = help") && !skip.contains(GLOBAL_HELP_CONFIG_NAME + " = help")) {
+            throw new Exception("Missing default configuration: " + GLOBAL_HELP_CONFIG_NAME + " = help");
         }
         if (!config.contains(GLOBAL_HELP_AUTO_USAGE + " = false") && !skip.contains(GLOBAL_HELP_AUTO_USAGE + " = false")) {
             throw new Exception("Missing default configuration: " + GLOBAL_HELP_AUTO_USAGE + " = false");

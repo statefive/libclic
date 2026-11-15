@@ -14,5 +14,7 @@
 # limitations under the License.
 # 
 
-prefix-args.bad-length.argName=oops
-prefix-args.bad-length.length=0
+# Error: global.help.config.name must be defined first:
+global.help.switch.opts = h/help
+
+global.help.config.name=help

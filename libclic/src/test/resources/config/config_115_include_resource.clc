@@ -14,7 +14,7 @@
 # limitations under the License.
 
 
-global.help.option.name = help
+global.help.config.name = help
 global.help.command.usage = foo_command
 global.help.command.header = ABC ${resource:/config/config_115b_include_resource_header.txt} XYZ
 global.help.command.footer = Copyright Apache Software Foundation

@@ -14,7 +14,7 @@
 # limitations under the License.
 # 
 
-global.help.option.name=showHelp
+global.help.config.name=showHelp
 
 global.help.command.usage=reporttool [command] [options]
 

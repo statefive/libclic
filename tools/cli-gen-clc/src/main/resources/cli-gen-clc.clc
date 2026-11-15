@@ -1,4 +1,4 @@
-global.help.option.name = help
+global.help.config.name = help
 
 global.help.command.usage = ${manifest:app-name} [options...] <files...>
 

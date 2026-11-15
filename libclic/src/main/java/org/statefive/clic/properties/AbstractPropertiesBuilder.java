@@ -32,7 +32,7 @@ import org.statefive.clic.CommandRoot;
 import org.statefive.clic.ClcException;
 import org.statefive.clic.ClcParser;
 import org.statefive.clic.GlobalConfiguration;
-import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_OPTION_NAME;
+import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_CONFIG_NAME;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_SWITCH_OPTS;
 
 /**
@@ -456,7 +456,7 @@ public abstract class AbstractPropertiesBuilder<P> implements PropertiesBuilder<
             sb.append(" <options>");
         }
         Map<String, String> configMappings = configurationGenerator.getClcMappings();
-        String helpCmdName = configMappings.get(GLOBAL_HELP_OPTION_NAME);
+        String helpCmdName = configMappings.get(GLOBAL_HELP_CONFIG_NAME);
         String helpName = configMappings.get(GLOBAL_HELP_SWITCH_OPTS);
         sb.append(System.lineSeparator())
                 .append(System.lineSeparator())
