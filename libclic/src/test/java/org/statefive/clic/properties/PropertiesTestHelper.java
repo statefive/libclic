@@ -37,7 +37,7 @@ import org.statefive.clic.GlobalConfiguration;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_AUTO_USAGE;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_COMMAND_FOOTER;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_COMMAND_HEADER;
-import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME;
+import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_COLUMN_SPACING;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_LEFT_PAD;
 import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_FORMAT_SORT_OPTIONS;
@@ -134,7 +134,7 @@ public class PropertiesTestHelper {
         StringBuilder sb = new StringBuilder();
         properties.put(GLOBAL_OPTIONS_OPTS_TYPE, OptionsTypeEnum.LONG.name());
         properties.put(GLOBAL_HELP_CONFIG_NAME, "help");
-        properties.put(GLOBAL_HELP_COMMAND_NAME, "Default generated property help.");
+        properties.put(GLOBAL_HELP_COMMAND_USAGE, "Default generated property help.");
         properties.put(GLOBAL_HELP_COMMAND_HEADER, "Auto-generated content.");
         properties.put(GLOBAL_HELP_COMMAND_FOOTER, "End of auto-generated content.");
         properties.put(GLOBAL_HELP_SWITCH_OPTS, "help");
@@ -203,8 +203,8 @@ public class PropertiesTestHelper {
             throw new Exception("Missing default configuration: "
                     + GLOBAL_OPTIONS_OPTS_TYPE + " = LONG");
         }
-        if (!config.contains(GLOBAL_HELP_COMMAND_NAME + " = Default generated property help.") && !skip.contains(GLOBAL_HELP_COMMAND_NAME + " = Default generated property help.")) {
-            throw new Exception("Missing default configuration: " + GLOBAL_HELP_COMMAND_NAME + " = Default generated property help.");
+        if (!config.contains(GLOBAL_HELP_COMMAND_USAGE + " = Default generated property help.") && !skip.contains(GLOBAL_HELP_COMMAND_USAGE + " = Default generated property help.")) {
+            throw new Exception("Missing default configuration: " + GLOBAL_HELP_COMMAND_USAGE + " = Default generated property help.");
         }
         if (!config.contains(GLOBAL_HELP_COMMAND_HEADER + " = Auto-generated content.") && !skip.contains(GLOBAL_HELP_COMMAND_HEADER + " = Auto-generated content.")) {
             throw new Exception("Missing default configuration: " + GLOBAL_HELP_COMMAND_HEADER + " = Auto-generated content.");

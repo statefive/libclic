@@ -378,15 +378,15 @@ public class AbstractClcGeneratorTest {
     @Test
     public void testGenerateConfigurationOverrideHelpCommandName() throws Exception {
         Map<String, String> config = new HashMap<>();
-        config.put(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME, "program-foo");
+        config.put(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE, "program-foo");
         setFields(null, null, true, false, false);
         String data = generator.generateConfiguration(
                 getBasicPropertyMap(), config);
         String[] lines = data.split(System.lineSeparator());
-        boolean defined = isDefined(lines, GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME, "program-foo");
+        boolean defined = isDefined(lines, GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE, "program-foo");
         if (!defined) {
             fail("Expected to find overridden default value for '"
-                    + GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME + "' but was not present.");
+                    + GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE + "' but was not present.");
         }
     }
 

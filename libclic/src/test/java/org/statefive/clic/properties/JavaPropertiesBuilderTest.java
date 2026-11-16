@@ -312,7 +312,7 @@ public class JavaPropertiesBuilderTest
     public void testBuildConfigurationDataWithClcOverride() throws Exception {
         JavaPropertiesBuilder instance = new JavaPropertiesBuilder();
         InputStream isProps = PropertiesTestHelper.create("some.arg = y");
-        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME + "="
+        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE + "="
                 + name.getMethodName();
         InputStream configProps = PropertiesTestHelper.create(expectedConfig);
         instance.addPropertiesSource(new PropertiesStreamSource(isProps));
@@ -343,7 +343,7 @@ public class JavaPropertiesBuilderTest
     public void testBuildConfigurationDataInputStreamWithShowImportOrigin() throws Exception {
         JavaPropertiesBuilder instance = new JavaPropertiesBuilder();
         InputStream isProps = PropertiesTestHelper.create("some.arg = y");
-        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME + "="
+        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE + "="
                 + name.getMethodName();
         InputStream configProps = PropertiesTestHelper.create(expectedConfig);
         instance.addPropertiesSource(new PropertiesStreamSource(isProps));

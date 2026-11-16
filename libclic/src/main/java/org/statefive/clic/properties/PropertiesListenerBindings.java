@@ -24,7 +24,7 @@ import org.statefive.clic.Clc;
 import org.statefive.clic.valuetype.DirUpdateListener;
 
 /**
- * Convenience class for callers utilising properties.
+ * Convenience class for callers utilising properties-based configurations.
  *
  * @author rich
  */

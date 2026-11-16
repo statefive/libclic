@@ -514,7 +514,7 @@ public class ClcParserTest {
         } catch (ClcException ex) {
             System.out.println(ex.getMessage());
             assertTrue(ex.getMessage().contains(
-                    GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME
+                    GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE
                     + " has already been defined."));
         }
     }

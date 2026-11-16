@@ -403,7 +403,7 @@ public class PropertiesConfigurationBuilderTest
     public void testBuildConfigurationDataWithClcOverride() throws Exception {
         PropertiesConfigurationBuilder instance = new PropertiesConfigurationBuilder();
         InputStream isProps = PropertiesTestHelper.create("some.arg = y");
-        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME + "="
+        String expectedConfig = GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE + "="
                 + name.getMethodName();
         InputStream configProps = PropertiesTestHelper.create(expectedConfig);
         instance.addPropertiesSource(new PropertiesStreamSource(isProps));

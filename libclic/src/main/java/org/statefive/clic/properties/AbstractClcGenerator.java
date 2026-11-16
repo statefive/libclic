@@ -996,23 +996,23 @@ public abstract class AbstractClcGenerator<P> implements ClcGenerator<P> {
      */
     private void processHelpCommandName(StringBuilder sb,
             Map<String, String> config) {
-        if (!config.containsKey(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME)) {
+        if (!config.containsKey(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE)) {
             // add default
-            sb.append(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME)
+            sb.append(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE)
                     .append(ClcParser.SPACE)
                     .append(ClcParser.ASSIGNMENT)
                     .append(ClcParser.SPACE)
                     .append("Default generated property help.")
                     .append(System.lineSeparator());
-            clcMappings.put(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME,
+            clcMappings.put(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE,
                     "Default generated property help.");
         } else {
             // user defined
-            sb.append(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME)
+            sb.append(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE)
                     .append(ClcParser.SPACE)
                     .append(ClcParser.ASSIGNMENT)
                     .append(ClcParser.SPACE)
-                    .append(config.get(GlobalConfiguration.GLOBAL_HELP_COMMAND_NAME))
+                    .append(config.get(GlobalConfiguration.GLOBAL_HELP_COMMAND_USAGE))
                     .append(System.lineSeparator());
         }
     }

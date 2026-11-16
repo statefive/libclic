@@ -237,8 +237,8 @@ import org.statefive.clic.properties.PropertiesBuilder;
  * <p>
  * Regardless of how the lines are escaped with regard to the number of
  * characters per line, this will not affect the CLI help output since the CLI
- * {@link HelpFormatter} will format this according to the API rules for
- * line sizes.
+ * {@link HelpFormatter} will format this according to the API rules for line
+ * sizes.
  *
  * <p>
  * For example, by adding the following global options to the start of the
@@ -366,8 +366,18 @@ public class GlobalConfiguration {
     /**
      * Declaration for the name of the command that will be invoked to show help
      * options.
+     *
+     * @deprecated since 1.1; use {@link #GLOBAL_HELP_COMMAND_USAGE} instead.
      */
     public static final String GLOBAL_HELP_COMMAND_NAME = "global.help.command.usage";
+
+    /**
+     * Declaration for the name and optional arguments of the command that will
+     * be invoked to show help options.
+     *
+     * @since 1.1
+     */
+    public static final String GLOBAL_HELP_COMMAND_USAGE = "global.help.command.usage";
 
     /**
      * Declaration for the switch options (long and short) for help.
@@ -1379,9 +1389,9 @@ public class GlobalConfiguration {
                         + " is deprecated.");
             }
             switch (data[0].trim()) {
-                case GLOBAL_HELP_COMMAND_NAME:
+                case GLOBAL_HELP_COMMAND_USAGE:
                     if (helpCommandName != null) {
-                        throw new ClcException(GLOBAL_HELP_COMMAND_NAME
+                        throw new ClcException(GLOBAL_HELP_COMMAND_USAGE
                                 + " has already been defined.");
                     }
                     helpCommandName = makeSubstitutions(data[1].trim());
