@@ -693,6 +693,10 @@ public class ClcParserTest {
         optConfig = optionConfig.get("dir");
         checkOptionConfiguration(optConfig, "dir", "d", "directory",
                 "Directory to export the reports to.", true);
+        // backward compatibility check; get config name replaced get help
+        // option name and the values should be equal for both:
+        assertEquals(configParser.globalConfig.getHelpConfigName(),
+                configParser.globalConfig.getHelpOptionName());
     }
 
     /**
@@ -726,6 +730,10 @@ public class ClcParserTest {
                     GlobalConfiguration.GLOBAL_VERSION_OPTION_NAME
                     + " has already been defined."));
         }
+        // backward compatibility check; get config name replaced get version
+        // option name and the values should be equal for both:
+        assertEquals(configParser.globalConfig.getVersionConfigName(),
+                configParser.globalConfig.getVersionOptionName());
     }
 
     /**

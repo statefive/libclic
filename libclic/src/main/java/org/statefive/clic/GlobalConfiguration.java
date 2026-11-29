@@ -527,7 +527,7 @@ public class GlobalConfiguration {
      * The option configuration name for the configuration help value,
      * {@code option.[config-name]}, for example, {@code option.help}.
      */
-    private String helpOptionName;
+    private String helpConfigName;
 
     /**
      * Help short option.
@@ -591,7 +591,7 @@ public class GlobalConfiguration {
      * The option configuration name for the configuration version value
      * {@code option.[config-name]}, for example, {@code option.version}.
      */
-    private String versionOptionName;
+    private String versionConfigName;
 
     /**
      * The output when the version option is invoked; typically contains
@@ -711,15 +711,31 @@ public class GlobalConfiguration {
      *
      * @return the help option configuration name if it is set; {@code null}
      * otherwise.
+     *
+     * @deprecated since 1.1; use {@link #getHelpConfigName()}.
      */
     public String getHelpOptionName() {
-        return helpOptionName;
+        return helpConfigName;
+    }
+
+    /**
+     * Get the help option configuration name specified by the global
+     * configuration; the name is the name of the {@link OptionConfiguration}
+     * that must exist in the option configurations.
+     *
+     * @return the help option configuration name if it is set; {@code null}
+     * otherwise.
+     *
+     * @since 1.1
+     */
+    public String getHelpConfigName() {
+        return helpConfigName;
     }
 
     /**
      * Get the help short option.
      *
-     * @return the help short optin, if set;
+     * @return the help short option, if set;
      * {@link #GLOBAL_HELP_OPTION_SHORT_DEFAULT} otherwise.
      */
     public String getHelpOptionShort() {
@@ -856,9 +872,25 @@ public class GlobalConfiguration {
      *
      * @return the option configuration name if it is set; {@code null}
      * otherwise.
+     *
+     * @deprecated since 1.1
      */
     public String getVersionOptionName() {
-        return versionOptionName;
+        return versionConfigName;
+    }
+
+    /**
+     * Get the version option configuration name specified by the global
+     * configuration; the name is the name of the {@link OptionConfiguration}
+     * that must exist in the option configurations.
+     *
+     * @return the version option configuration name if it is set; {@code null}
+     * otherwise.
+     *
+     * @since 1.1
+     */
+    public String getVersionConfigName() {
+        return versionConfigName;
     }
 
     /**
@@ -1153,9 +1185,9 @@ public class GlobalConfiguration {
      * long options will be used.
      */
     public void addDefaultHelp() {
-        String globalHelpOptionName = getHelpOptionName();
+        String globalHelpOptionName = getHelpConfigName();
         OptionConfiguration optConfigHelp = new OptionConfiguration();
-        optConfigHelp.setName(getHelpOptionName());
+        optConfigHelp.setName(getHelpConfigName());
         optConfigHelp.setDescription(GlobalConfiguration.DEFAULT_HELP_DESCRIPTION);
         optConfigHelp.setHasArg(false);
         optConfigHelp.setIgnoreCliArgs(true);
@@ -1191,9 +1223,9 @@ public class GlobalConfiguration {
      * long options will be used.
      */
     public void addDefaultVersion() {
-        String globalVersionOptionName = getVersionOptionName();
+        String globalVersionOptionName = getVersionConfigName();
         OptionConfiguration optConfigVersion = new OptionConfiguration();
-        optConfigVersion.setName(getVersionOptionName());
+        optConfigVersion.setName(getVersionConfigName());
         optConfigVersion.setDescription(DEFAULT_VERSION_DESCRIPTION);
         optConfigVersion.setHasArg(false);
         optConfigVersion.setIgnoreCliArgs(true);
@@ -1367,19 +1399,19 @@ public class GlobalConfiguration {
     private void parseHelp(final String line) throws ClcException {
         String[] data = line.split("=");
         if (GLOBAL_HELP_OPTION_NAME.equals(data[0].trim())) {
-            if (helpOptionName != null) {
+            if (helpConfigName != null) {
                 throw new ClcException(GLOBAL_HELP_OPTION_NAME
                         + " has already been defined.");
             }
-            helpOptionName = makeSubstitutions(data[1].trim());
+            helpConfigName = makeSubstitutions(data[1].trim());
         } else if (GLOBAL_HELP_CONFIG_NAME.equals(data[0].trim())) {
-            if (helpOptionName != null) {
+            if (helpConfigName != null) {
                 throw new ClcException(GLOBAL_HELP_CONFIG_NAME
                         + " has already been defined.");
             }
-            helpOptionName = makeSubstitutions(data[1].trim());
+            helpConfigName = makeSubstitutions(data[1].trim());
         } else {
-            if (helpOptionName == null) {
+            if (helpConfigName == null) {
                 throw new ClcException("Global help definition "
                         + data[0].trim() + " must come after either "
                         + GLOBAL_HELP_OPTION_NAME + " or "
@@ -1480,11 +1512,11 @@ public class GlobalConfiguration {
         String[] data = line.split("=");
         switch (data[0].trim()) {
             case GLOBAL_VERSION_OPTION_NAME:
-                if (versionOptionName != null) {
+                if (versionConfigName != null) {
                     throw new ClcException(GLOBAL_VERSION_OPTION_NAME
                             + " has already been defined.");
                 }
-                versionOptionName = makeSubstitutions(data[1].trim());
+                versionConfigName = makeSubstitutions(data[1].trim());
                 break;
             case GLOBAL_VERSION_OPTION_TEXT:
                 if (versionOptionText != null) {

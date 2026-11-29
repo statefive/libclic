@@ -427,15 +427,15 @@ public class CliGenSrc {
             variablePrefix = generateCommandVariableName(commandName);
         }
         boolean isHelp = false;
-        if (config.getHelpOptionName() != null
-                && (config.getHelpOptionName().equals(optConfig.getShortOption())
-                || config.getHelpOptionName().equals(optConfig.getLongOption()))) {
+        if (config.getHelpConfigName() != null
+                && (config.getHelpConfigName().equals(optConfig.getShortOption())
+                || config.getHelpConfigName().equals(optConfig.getLongOption()))) {
             isHelp = true;
         }
         boolean isVersion = false;
-        if (config.getVersionOptionName() != null
-                && (config.getVersionOptionName().equals(optConfig.getShortOption())
-                || config.getVersionOptionName().equals(optConfig.getLongOption()))) {
+        if (config.getVersionConfigName() != null
+                && (config.getVersionConfigName().equals(optConfig.getShortOption())
+                || config.getVersionConfigName().equals(optConfig.getLongOption()))) {
             isVersion = true;
         }
         if (config.getOptionsType() == OptionsTypeEnum.SHORT) {
@@ -966,7 +966,7 @@ public class CliGenSrc {
         ArgsConfiguration last = null;
         for (String prefix : config.getArgsConfigurations().keySet()) {
             ArgsConfiguration argsConfig = config.getArgsConfigurations().get(prefix);
-            if (argsConfig.getLength() == 0) {
+            if (argsConfig.getLength() != null && argsConfig.getLength() == 0) {
                 // must be the last one; don't generate a switch, it doesn't need one:
                 break;
             }

@@ -478,13 +478,13 @@ public class ClcParser {
      * the option configurations, add them in using defaults.
      */
     private void checkAddDefaults() {
-        String globalHelpOptionName = globalConfig.getHelpOptionName();
+        String globalHelpOptionName = globalConfig.getHelpConfigName();
         if (globalHelpOptionName != null) {
             if (globalConfig.getGlobalOptionConfigurations().get(globalHelpOptionName) == null) {
                 globalConfig.addDefaultHelp();
             }
         }
-        String globalVersionOptionName = globalConfig.getVersionOptionName();
+        String globalVersionOptionName = globalConfig.getVersionConfigName();
         if (globalVersionOptionName != null) {
             if (globalConfig.getGlobalOptionConfigurations().get(globalVersionOptionName) == null) {
                 globalConfig.addDefaultVersion();
@@ -499,7 +499,8 @@ public class ClcParser {
      * {@code true} and they have no value type set, it is set to
      * {@code java.lang.String}, and if it has a
      * {@link OptionConfiguration#getDefaultValue()} then the value will be
-     * converted into the value type for the
+     * converted into the value type for the specified option configuration (if
+     * there is a non-string value type associated with it).
      *
      * @param options non-{@code null} options to check.
      *

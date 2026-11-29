@@ -1079,44 +1079,15 @@ public class Clc implements ArgsListener, CommandArgsListener {
 
         // if help has been defined, this is done for the user
         final OptionConfiguration optionHelp = optionConfig.get(
-                globalConfig.getHelpOptionName());
+                globalConfig.getHelpConfigName());
         if (optionHelp != null && (cli.hasOption(optionHelp.getShortOption())
                 || cli.hasOption(optionHelp.getLongOption()))) {
             // print help, then quit
-
-            HelpFormatter formatter = new HelpFormatter();
-            String header = globalConfig.getHelpCommandHeader();
-            PrintWriter pw = new PrintWriter(System.out);
-            formatter.printHelp(pw, globalConfig.getHelpWidth(),
-                    globalConfig.getHelpCommandName(),
-                    StringEscapeUtils.unescapeJava(header), options,
-                    globalConfig.getHelpLeftPad(), 2,
-                    globalConfig.getHelpCommandFooter(), globalConfig.isHelpAutoUsage());
-            pw.flush();
-//            TextHelpAppendable textHelpAppendable = getTextHelpAppendible();
-//            HelpFormatter formatter = HelpFormatter.builder()
-//                    .setHelpAppendable(textHelpAppendable)
-//                    .setShowSince(false).get();
-//            try {
-//                if (globalConfig.isHelpSortOptions()) {
-//                    Iterable<Option> helpOpts = formatter.sort(options);
-//                    formatter.printHelp(globalConfig.getHelpCommandName().split(" ")[0]
-//                            + " " + command,
-//                            StringEscapeUtils.unescapeJava(currentCommand.getUsage()), helpOpts,
-//                            globalConfig.getHelpCommandFooter(), globalConfig.isHelpAutoUsage());
-//                } else {
-//                    formatter.printHelp(globalConfig.getHelpCommandName().split(" ")[0]
-//                            + " " + command + " " + currentCommand.getUsage(),
-//                            StringEscapeUtils.unescapeJava(currentCommand.getUsage()), options,
-//                            globalConfig.getHelpCommandFooter(), globalConfig.isHelpAutoUsage());
-//                }
-//            } catch (IOException ex) {
-//                throw new IllegalArgumentException(ex.getMessage());
-//            }
+            printHelp();
         }
         // if version has been defined, this is done for the user
         final OptionConfiguration optionVersion = optionConfig.get(
-                globalConfig.getVersionOptionName());
+                globalConfig.getVersionConfigName());
         if (optionVersion != null && (cli.hasOption(optionVersion.getShortOption())
                 || cli.hasOption(optionVersion.getLongOption()))) {
             // print version, then quit
@@ -1159,12 +1130,12 @@ public class Clc implements ArgsListener, CommandArgsListener {
             commands.add(cmd.getName());
         }
         StringBuilder helpOptions = new StringBuilder();
-        String helpConfigName = globalConfig.getHelpOptionName();
+        String helpConfigName = globalConfig.getHelpConfigName();
         if (helpConfigName != null) {
             helpOptions.append(". Try ");
             OptionConfiguration helpConfig
                     = globalConfig.getGlobalOptionConfigurations().get(
-                            globalConfig.getHelpOptionName());
+                            globalConfig.getHelpConfigName());
             if (helpConfig.getShortOption() != null) {
                 helpOptions.append("-");
                 helpOptions.append(helpConfig.getShortOption());
@@ -1296,9 +1267,9 @@ public class Clc implements ArgsListener, CommandArgsListener {
     private void checkGlobalHelp(final CommandLine cli,
             final Map<String, OptionConfiguration> optionConfig)
             throws ClcException {
-        if (globalConfig.getHelpOptionName() != null) {
+        if (globalConfig.getHelpConfigName() != null) {
             OptionConfiguration optionHelp = optionConfig.get(
-                    globalConfig.getHelpOptionName());
+                    globalConfig.getHelpConfigName());
             if (optionHelp.hasArg()) {
                 throw new ClcException("Error: Option "
                         + optionHelp.getName() + " cannot have an argument"
@@ -1330,9 +1301,9 @@ public class Clc implements ArgsListener, CommandArgsListener {
     private void checkGlobalVersion(final CommandLine cli,
             final Map<String, OptionConfiguration> optionConfig)
             throws ClcException {
-        if (globalConfig.getVersionOptionName() != null) {
+        if (globalConfig.getVersionConfigName() != null) {
             OptionConfiguration optionVersion = optionConfig.get(
-                    globalConfig.getVersionOptionName());
+                    globalConfig.getVersionConfigName());
             if (optionVersion.hasArg()) {
                 throw new ClcException("Error: Option "
                         + optionVersion.getName() + " cannot have an argument"
