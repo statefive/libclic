@@ -19,66 +19,61 @@ import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import org.statefive.clic.ClcException;
 import org.statefive.clic.properties.AbstractPropertiesReader;
-import org.statefive.clic.properties.PropertiesCommandSource;
-import org.statefive.clic.properties.PropertiesFileSource;
 import org.statefive.clic.properties.PropertiesLoadException;
 import org.statefive.clic.properties.PropertiesSource;
 
 /**
- *
- * @author rich
+ * Typesafe configuration reader.
  */
 public class TypesafeConfigReader extends AbstractPropertiesReader<Config> {
 
     /**
-     *
+     * Properties.
      */
     private Config config;
 
     /**
+     * Read the given properties source. Only implementations of
+     * {@link TypesafeFallbackPropertiesSource} are accepted. If there are
+     * fallbacks associated with the source they will be loaded too.
      *
-     * @param source
-     * @return
-     * @throws ClcException
+     * @param source non-{@code null} properties source.
+     *
+     * @return the configuration if it could be parsed.
+     *
+     * @throws ClcException if the properties are not an instance of
+     * {@link TypesafeFallbackPropertiesSource}.
      */
     @Override
     public Config read(PropertiesSource source) throws ClcException, PropertiesLoadException {
-        File file = null;
-        if (source instanceof PropertiesCommandSource) {
-            PropertiesCommandSource pcs = (PropertiesCommandSource) source;
-            PropertiesSource ps = (PropertiesSource) pcs.getSource();
-            try {
-                if (ps instanceof PropertiesFileSource) {
-                    file = ((PropertiesFileSource) ps).getSource();
-                    FileInputStream fis = new FileInputStream(file);
-                    config = ConfigFactory.parseFile(file);
-                    fis.close();
-                } else {
-                    throw new ClcException("Cannot load command properties using "
-                            + source.getClass().getName());
+        if (source instanceof TypesafeFallbackPropertiesSource) {
+            TypesafeFallbackPropertiesSource fallbackSource = (TypesafeFallbackPropertiesSource) source;
+            // add fallback sources:
+            List<Config> fallbacks = new ArrayList<>();
+            List<String> fallbackNames = fallbackSource.getFallbackNames();
+            for (String fallback : fallbackNames) {
+                fallbacks.add(ConfigFactory.parseResources(fallback));
+            }
+            if (source instanceof TypesafePropertiesStreamResource) {
+                try {
+                    config = ConfigFactory.parseString(getResourceData(
+                            (TypesafePropertiesStreamResource) source));
+                } catch (IOException ex) {
+                    throw new ClcException(ex.getMessage());
                 }
-            } catch (IOException ex) {
-                throw new PropertiesLoadException(ex.getMessage(), ex);
+            } else if (source instanceof TypesafePropertiesNamedResource) {
+                config = ConfigFactory.parseResources(
+                        ((TypesafePropertiesNamedResource) source).getSource());
             }
-        } else if (source instanceof PropertiesFileSource) {
-            file = ((PropertiesFileSource) source).getSource();
-            if (file == null) {
-                config = ConfigFactory.load();
-            } else {
-                config = ConfigFactory.parseFile(file);
-            }
-        } else if (source instanceof TypesafePropertiesStreamResource) {
-            try {
-                config = ConfigFactory.parseString(getResourceData(
-                        (TypesafePropertiesStreamResource) source));
-            } catch (IOException ex) {
-                throw new ClcException(ex.getMessage());
+            // add the fallbacks now the configuration is loaded:
+            for (Config fallback : fallbacks) {
+                config = config.withFallback(fallback).resolve();
             }
         } else {
             throw new ClcException("Cannot load properties using "
@@ -88,8 +83,9 @@ public class TypesafeConfigReader extends AbstractPropertiesReader<Config> {
     }
 
     /**
+     * Get the configuration.
      *
-     * @return
+     * @return non-{@code null} configuration.
      */
     @Override
     public Config getProperties() {
@@ -98,16 +94,15 @@ public class TypesafeConfigReader extends AbstractPropertiesReader<Config> {
 
     /**
      * Get the data from the specified resource stream.
-     * 
+     *
      * @param source non-{@code null} properties resource.
-     * 
+     *
      * @return data from the stream.
-     * 
+     *
      * @throws IOException if the resource does not exist or cannot be read.
      */
     private String getResourceData(TypesafePropertiesStreamResource source) throws IOException {
-        String resource = ((TypesafePropertiesStreamResource) source).getSource();
-        InputStream is = TypesafeConfigReader.class.getResourceAsStream(resource);
+        InputStream is = TypesafeConfigReader.class.getResourceAsStream(source.getSource());
         BufferedInputStream bis = new BufferedInputStream(is);
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         for (int result = bis.read(); result != -1; result = bis.read()) {

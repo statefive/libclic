@@ -17,7 +17,7 @@ package org.statefive.clic.examples.example3;
 
 import com.typesafe.clic.properties.ConfigListType;
 import com.typesafe.clic.properties.TypesafeConfigBuilder;
-import com.typesafe.clic.properties.TypesafePropertiesStreamResource;
+import com.typesafe.clic.properties.TypesafePropertiesNamedResource;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigList;
 import java.io.File;
@@ -27,18 +27,21 @@ import org.statefive.clic.Clc;
 import org.statefive.clic.ClcException;
 import org.statefive.clic.properties.PropertiesBuilder;
 import org.statefive.clic.properties.PropertiesLoadException;
-import org.statefive.clic.properties.PropertiesSource;
 import org.statefive.clic.properties.TypeInferralConfigBuilder;
 import org.statefive.clic.valuetype.ListType;
 import org.statefive.clic.valuetype.ValueTypeBuilder;
 import org.statefive.clic.valuetype.ValueTypeFactory;
 
 /**
- *
- * @author irch
+ * Basic demonstrator for Typesafe properties.
  */
 public class ComTypeSafePropertiesDemo {
 
+    /**
+     * 
+     * @param args
+     * @throws Exception 
+     */
     public static void main(String[] args) throws Exception {
         try {
             new ComTypeSafePropertiesDemo(args);
@@ -64,8 +67,11 @@ public class ComTypeSafePropertiesDemo {
         
         InputStream clcStream = ComTypeSafePropertiesDemo.class.getResourceAsStream(
                 "/overrides.clc");
-        PropertiesSource source = new TypesafePropertiesStreamResource(
-                "/cliapp.conf");
+        TypesafePropertiesNamedResource source = new TypesafePropertiesNamedResource(
+                "application.conf");
+        // not present in the application, but would get loaded if there are
+        // other resources of the same name present as a fallback:
+        source.addFallBackName("reference.conf");
         PropertiesBuilder<Config> builder = new TypesafeConfigBuilder()
                 .withClc(clcStream)
                 .withTypeInferralConfig(

@@ -15,14 +15,12 @@
  */
 package com.typesafe.clic.properties;
 
-import org.statefive.clic.properties.PropertiesSource;
-
 /**
- * Represents a resource packaged within the application.
- *
- * @author irch
+ * Represents a resource packaged within the application; only the properties of
+ * the given resource will be loaded (to include all properties from multiple
+ * properties of the same name, use {@link TypesafePropertiesNamedResource}).
  */
-public class TypesafePropertiesStreamResource implements PropertiesSource<String> {
+public class TypesafePropertiesStreamResource extends AbstractTypesafeFallbackPropertiesSource<String> {
 
     /**
      * Path to the resource.
