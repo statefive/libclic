@@ -22,8 +22,6 @@ import org.statefive.clic.ClcException;
  * Builder for Java properties CLC generators.
  *
  * @since 1.1
- *
- * @author irch
  */
 public class JavaPropertiesClcGeneratorBuilder
         extends AbstractClcGeneratorBuilder<JavaPropertiesClcGenerator<Properties>, Properties> {

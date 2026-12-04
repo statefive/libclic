@@ -23,8 +23,6 @@ import org.statefive.clic.ClcException;
  *
  * @since 1.1
  *
- * @author irch
- *
  * @param <G> CLC Generator implementation.
  *
  * @param <P> Properties implementation.

@@ -31,8 +31,6 @@ import org.statefive.clic.valuetype.ValueTypeCreationException;
  *
  * <p>
  * The list uses the same type name as the standard list implementation.
- *
- * @author irch
  */
 public class ConfigListType extends AbstractListType<List, Object> {
 

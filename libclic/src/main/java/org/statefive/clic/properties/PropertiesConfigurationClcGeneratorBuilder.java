@@ -22,8 +22,6 @@ import org.statefive.clic.ClcException;
  * Builder for Apache properties configuration CLC generators.
  *
  * @since 1.1
- *
- * @author irch
  */
 public class PropertiesConfigurationClcGeneratorBuilder
         extends AbstractClcGeneratorBuilder<PropertiesConfigurationClcGenerator<PropertiesConfiguration>, PropertiesConfiguration> {

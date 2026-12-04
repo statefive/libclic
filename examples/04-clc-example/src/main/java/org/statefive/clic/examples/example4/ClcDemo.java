@@ -23,8 +23,7 @@ import org.statefive.clic.ClcException;
 import org.statefive.clic.properties.PropertiesLoadException;
 
 /**
- *
- * @author irch
+ * 
  */
 public class ClcDemo {
 

@@ -41,10 +41,7 @@ import org.statefive.clic.valuetype.ValueTypeCreationException;
  *
  * <p>
  * The values of the prefixes will be converted from strings with any
- * underscores used to denote camel case conversion; for example, specifying the
- *
- *
- * @author irch
+ * underscores used to denote camel case conversion.
  */
 public class VariablePrefixType extends AbstractValueType<VariablePrefixes, String> {
     

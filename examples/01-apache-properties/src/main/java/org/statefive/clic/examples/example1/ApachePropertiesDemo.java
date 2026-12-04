@@ -31,7 +31,6 @@ import org.statefive.clic.properties.TypeInferralConfigBuilder;
 
 /**
  *
- * @author irch
  */
 public class ApachePropertiesDemo {
 

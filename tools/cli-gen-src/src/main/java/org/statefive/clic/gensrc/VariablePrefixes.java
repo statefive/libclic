@@ -18,8 +18,6 @@ package org.statefive.clic.gensrc;
 /**
  * Variable prefix information for generating Java source code. Prefixes are
  * defined for  arguments, commands and command arguments.
- *
- * @author irch
  */
 public class VariablePrefixes {
 

@@ -26,8 +26,6 @@ import org.statefive.clic.ClcException;
  * @param <P> Properties implementation.
  *
  * @since 1.1
- *
- * @author irch
  */
 public abstract class AbstractClcGeneratorBuilder<G extends ClcGenerator<P>, P> implements ClcGeneratorBuilder<G, P> {
 

@@ -20,7 +20,6 @@ import org.junit.Test;
 
 /**
  *
- * @author irch
  */
 public class AbstractValueTypeTest {
 

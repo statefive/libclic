@@ -22,8 +22,6 @@ import org.statefive.clic.properties.ClcGeneratorBuilder;
 /**
  * 
  * @since 1.1
- *
- * @author irch
  */
 public class TypesafeConfigClcGeneratorBuilder extends AbstractClcGeneratorBuilder<TypesafeConfigClcGenerator<Config>, Config> {
 

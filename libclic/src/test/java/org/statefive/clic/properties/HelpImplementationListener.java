@@ -19,8 +19,6 @@ import org.statefive.clic.OptionListener;
 
 /**
  * Test implementation listener for custom help-based tests.
- *
- * @author irch
  */
 public class HelpImplementationListener implements OptionListener {
 

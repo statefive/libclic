@@ -30,8 +30,7 @@ import org.statefive.clic.properties.PropertiesStreamSource;
 import org.statefive.clic.properties.TypeInferralConfigBuilder;
 
 /**
- *
- * @author irch
+ * 
  */
 public class JavaPropertiesDemo {
 
