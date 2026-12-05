@@ -19,7 +19,8 @@ import java.util.List;
 import org.statefive.clic.properties.PropertiesSource;
 
 /**
- * Fallback source.
+ * Fallback source; all source implementations must implement this interface to
+ * be processed by the {@link TypesafeConfigReader}.
  * 
  * @since 1.1
  * 
@@ -28,9 +29,9 @@ import org.statefive.clic.properties.PropertiesSource;
 public interface TypesafeFallbackPropertiesSource<S> extends PropertiesSource<S> {
     
     /**
-     * Get the fallback name.
+     * Get the list of fallback names.
      * 
-     * @return non-{@code null} fallback name.
+     * @return non-{@code null} fallback names; may be empty.
      */
     List<String> getFallbackNames();
     

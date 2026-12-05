@@ -29,7 +29,7 @@ public abstract class AbstractTypesafeFallbackPropertiesSource<S>
         implements TypesafeFallbackPropertiesSource<S> {
 
     /**
-     * Fallback name.
+     * List of fallback names to include.
      */
     private final List<String> fallbackNames = new ArrayList<>();
     
