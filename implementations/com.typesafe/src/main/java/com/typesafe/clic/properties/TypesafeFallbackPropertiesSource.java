@@ -10,6 +10,8 @@ import org.statefive.clic.properties.PropertiesSource;
 /**
  * Fallback source.
  * 
+ * @since 1.1
+ * 
  * @param <S> Properties source.
  */
 public interface TypesafeFallbackPropertiesSource<S> extends PropertiesSource<S> {

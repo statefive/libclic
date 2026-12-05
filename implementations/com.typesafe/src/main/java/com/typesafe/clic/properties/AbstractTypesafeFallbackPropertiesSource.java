@@ -10,6 +10,8 @@ import java.util.List;
 /**
  * Fallback implementation.
  * 
+ * @since 1.1
+ * 
  * @param <S> Properties source.
  */
 public abstract class AbstractTypesafeFallbackPropertiesSource<S>

@@ -6,6 +6,8 @@ package com.typesafe.clic.properties;
 
 /**
  * Named resource.
+ * 
+ * @since 1.1
  */
 public class TypesafePropertiesNamedResource extends AbstractTypesafeFallbackPropertiesSource<String> {
 
