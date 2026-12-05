@@ -36,6 +36,7 @@ import org.statefive.clic.valuetype.IntegralType;
 import org.statefive.clic.valuetype.ValueType;
 import org.statefive.clic.valuetype.ValueTypeFactory;
 import org.statefive.clic.valuetype.ListType;
+import org.statefive.clic.valuetype.ValueTypeCreationException;
 
 /**
  * Supported types:
@@ -52,20 +53,35 @@ import org.statefive.clic.valuetype.ListType;
  * @param <P>
  */
 public class TypesafeConfigClcGenerator<P extends Config> extends AbstractClcGenerator<Config> {
-    
+
+    /**
+     * Configuration to convert to CLC format.
+     */
     private Config config;
 
+    /**
+     *
+     * Add the given properties to this generator.
+     *
+     * @param config non-{@code null} properties.
+     *
+     * @since 1.1
+     */
     @Override
     public void setProperties(Config config) {
         this.config = config;
     }
 
     /**
-     * 
-     * @return
-     * @throws ClcException
-     * @throws IOException 
-     * 
+     * Generate a CLC stream from the underlying properties.
+     *
+     * @return non-{@code null} valid CLC stream with properties converted to
+     * valid format CLC.
+     *
+     * @throws ClcException if the configuration cannot be generated.
+     *
+     * @throws IOException if the properties cannot be read.
+     *
      * @since 1.1
      */
     @Override
@@ -99,13 +115,50 @@ public class TypesafeConfigClcGenerator<P extends Config> extends AbstractClcGen
     }
 
     /**
-     * {@inheritDoc}
+     * Generate a command line configuration from the given properties.
+     *
+     * <p>
+     * The configuration can be used to override default values of both the
+     * default generated global and option configurations.
+     *
+     * @param properties non-{@code null}, non-empty map of property keys to
+     * property values.
+     *
+     * @param clcConfig non-{@code null} command line configuration overrides,
+     * used to override default generated values; may be empty.
+     *
+     * @param propertyFilter filter to appy to either include or exclude given
+     * properties from being generated for command line help; may be
+     * {@code null}, in which case all properties will be included.
+     *
+     * @param clcGlobalHeader {@code true} to generate global/top-level CLC
+     * (command line configuration) header (including) help data as well as the
+     * options configuration; {@code false} to generate only the options
+     * configuration.
+     *
+     * @param typeInferralConfig type inference configuration to use; may be
+     * {@code null}.
+     *
+     * @param pad if {@code true} generate comment-prefixed (hash) entries for
+     * all options that have not been used when generating each configuration
+     * block.
+     *
+     * @param insertDefaults Generate a {@link ClcParser#DEFAULT} value based on
+     * the read-in property value within the configuration.
+     *
+     * @return non-{@code null} command line configuration format.
+     *
+     * @throws ClcException see {@link #generateConfiguration()
+     *
+     * @deprecated use
+     * {@link #generateConfiguration(java.util.Map, java.util.Map)}; deprecated
+     * since 1.1.
      */
     @Override
     public ByteArrayOutputStream generateConfiguration(Config properties,
             Configuration clcConfig, PropertyNameFilter propertyFilter,
             boolean clcGlobalHeader, TypeInferralConfig typeInferralConfig,
-            boolean pad, boolean insertDefaults) throws IOException {
+            boolean pad, boolean insertDefaults) throws ClcException, IOException {
         clcOverrides = clcConfig;
         if (clcOverrides == null) {
             clcOverrides = new PropertiesConfiguration();
@@ -132,18 +185,31 @@ public class TypesafeConfigClcGenerator<P extends Config> extends AbstractClcGen
         for (String clcKey : configMap.keySet()) {
             clcMappings.put(clcKey, configMap.get(clcKey));
         }
-        return this.generateConfiguration(properties, clcOverrides, propertyFilter, 
-                clcGlobalHeader, typeInferralConfig, pad, insertDefaults);
+        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        os.write(super.generateConfiguration(propsMap,
+                configMap, propertyFilter, clcGlobalHeader,
+                typeInferralConfig, pad, insertDefaults).getBytes());
+        return os;
     }
 
     /**
+     * Get the value type for the specified property name, if there is one; lack
+     * of an associated value type means the underlying property is a string and
+     * was not coerced to a different type.
      *
-     * @param propertyName
-     * @param value
-     * @return
+     * @param propertyName non-{@code null} property name from the underlying
+     * property implementation (not the option configuration name of the
+     * property name).
+     *
+     * @param value property value.
+     *
+     * @return the value type if there is one; {@code null} otherwise.
+     *
+     * @throws ValueTypeCreationException if the value type does not exist.
      */
     @Override
-    public ValueType getPropertyValueType(String propertyName, Object value) {
+    public ValueType getPropertyValueType(String propertyName, Object value)
+            throws ValueTypeCreationException {
         ValueTypeFactory instance = ValueTypeFactory.getInstance();
         ValueType valueType = null;
         if (value instanceof Integer) {

@@ -63,7 +63,7 @@ public interface ClcGenerator<P> {
      * @return non-{@code null} valid CLC stream with properties converted to
      * valid format CLC.
      *
-     * @throws ClcException
+     * @throws ClcException if the configuration cannot be generated.
      *
      * @throws IOException if the properties cannot be read.
      *
@@ -98,7 +98,7 @@ public interface ClcGenerator<P> {
      *
      * @return non-{@code null} valid CLC stream.
      *
-     * @throws ClcException
+     * @throws ClcException if the configuration cannot be generated.
      *
      * @throws IOException if there is a problem reading the properties.
      *
