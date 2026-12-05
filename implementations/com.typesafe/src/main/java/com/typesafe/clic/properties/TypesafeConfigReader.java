@@ -41,7 +41,9 @@ public class TypesafeConfigReader extends AbstractPropertiesReader<Config> {
     /**
      * Read the given properties source. Only implementations of
      * {@link TypesafeFallbackPropertiesSource} are accepted. If there are
-     * fallbacks associated with the source they will be loaded too.
+     * fallbacks associated with the source they will be loaded too. Note that
+     * system properties are not included since the newline splits a quote onto
+     * a newline and breaks the CLC parsing process.
      *
      * @param source non-{@code null} properties source.
      *
