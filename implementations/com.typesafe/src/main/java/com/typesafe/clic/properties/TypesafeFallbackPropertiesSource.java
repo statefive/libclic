@@ -36,7 +36,7 @@ public interface TypesafeFallbackPropertiesSource<S> extends PropertiesSource<S>
     List<String> getFallbackNames();
     
     /**
-     * Set the name of the fallback source.
+     * Add the name of the specified fallback source.
      * 
      * @param name non-{@code null} fallback name.
      * 
