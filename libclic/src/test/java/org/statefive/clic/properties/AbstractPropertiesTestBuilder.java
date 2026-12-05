@@ -30,7 +30,6 @@ import org.statefive.clic.valuetype.DirUpdateListener;
 
 /**
  *
- * @author rich
  */
 public abstract class AbstractPropertiesTestBuilder implements DirUpdateListener {
     

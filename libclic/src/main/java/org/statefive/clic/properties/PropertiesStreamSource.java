@@ -20,7 +20,6 @@ import java.io.InputStream;
 /**
  * Input stream-based properties source.
  *
- * @author rich
  */
 public class PropertiesStreamSource implements PropertiesSource<InputStream> {
 

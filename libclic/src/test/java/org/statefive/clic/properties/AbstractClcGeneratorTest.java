@@ -46,7 +46,6 @@ import org.statefive.clic.valuetype.ValueType;
  * are valid using the test implementation of
  * {@link BasicPropertiesClcGenerator}.
  *
- * @author rich
  */
 public class AbstractClcGeneratorTest {
 

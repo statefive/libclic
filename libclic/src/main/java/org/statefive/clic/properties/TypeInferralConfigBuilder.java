@@ -18,7 +18,6 @@ package org.statefive.clic.properties;
 /**
  * {@link TypeInferralConfig} builder.
  *
- * @author rich
  */
 public class TypeInferralConfigBuilder {
     

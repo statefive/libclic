@@ -28,7 +28,6 @@ import org.statefive.clic.valuetype.ValueType;
  * either override properties entered on the command line or generate a CLC
  * configuration from the properties.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */

@@ -21,7 +21,6 @@ import java.util.Map;
 /**
  * Test properties 'implementation' solely for testing purposes.
  *
- * @author rich
  */
 public class BasicProperties {
     

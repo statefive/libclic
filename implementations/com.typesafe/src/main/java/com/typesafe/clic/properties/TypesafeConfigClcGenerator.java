@@ -49,7 +49,6 @@ import org.statefive.clic.valuetype.ListType;
  * implementation;</li>
  * </ul>
  *
- * @author rich
  * @param <P>
  */
 public class TypesafeConfigClcGenerator<P extends Config> extends AbstractClcGenerator<Config> {

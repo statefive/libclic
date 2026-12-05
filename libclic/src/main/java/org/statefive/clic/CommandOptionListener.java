@@ -19,7 +19,6 @@ package org.statefive.clic;
  * Listener for receiving updates from the process of parsing an option
  * configuration for a given command.
  *
- * @author rich
  */
 public interface CommandOptionListener {
 

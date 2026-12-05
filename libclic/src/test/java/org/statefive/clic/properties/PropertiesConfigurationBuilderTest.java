@@ -33,7 +33,6 @@ import org.statefive.clic.OptionsTypeEnum;
 
 /**
  *
- * @author rich
  */
 public class PropertiesConfigurationBuilderTest
         extends AbstractPropertiesTestBuilder {

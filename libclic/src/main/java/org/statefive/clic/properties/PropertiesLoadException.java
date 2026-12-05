@@ -19,7 +19,6 @@ package org.statefive.clic.properties;
  * Exception thrown when a properties implementation fails to load a properties
  * source.
  *
- * @author rich
  */
 public class PropertiesLoadException extends Exception {
 

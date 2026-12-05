@@ -18,7 +18,6 @@ package org.statefive.clic.valuetype;
 /**
  * Interface for value types representing real numbers.
  *
- * @author rich
  */
 public interface RealNumberType {
     

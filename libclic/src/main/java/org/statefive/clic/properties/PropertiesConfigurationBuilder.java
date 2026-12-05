@@ -35,7 +35,6 @@ import org.statefive.clic.valuetype.ValueType;
 /**
  * Apache properties configuration implementation.
  *
- * @author rich
  */
 public class PropertiesConfigurationBuilder
         extends AbstractPropertiesBuilder<Configuration> {

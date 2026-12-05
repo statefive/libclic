@@ -25,7 +25,6 @@ import org.statefive.clic.properties.TypeInferralConfigBuilder;
 /**
  * CLI configuration generator option and arguments listener.
  *
- * @author rich
  */
 public class OptionHelper implements OptionListener, ArgsListener {
 

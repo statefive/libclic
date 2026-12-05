@@ -18,7 +18,6 @@ package org.statefive.clic.properties;
 /**
  * A source for properties.
  *
- * @author rich
  * 
  * @param <S> Source implementation.
  */

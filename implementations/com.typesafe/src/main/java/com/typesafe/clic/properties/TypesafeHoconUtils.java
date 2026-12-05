@@ -22,7 +22,6 @@ import java.util.Map;
 
 /**
  *
- * @author rich
  */
 public class TypesafeHoconUtils {
 

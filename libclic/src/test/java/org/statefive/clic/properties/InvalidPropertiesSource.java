@@ -18,7 +18,6 @@ package org.statefive.clic.properties;
 /**
  * Test class for classes that do not understand object properties sources.
  *
- * @author rich
  */
 public class InvalidPropertiesSource implements PropertiesSource<Object> {
 

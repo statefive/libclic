@@ -28,7 +28,6 @@ package org.statefive.clic.properties;
  * calls; the option being to fail gracefully if type inference is not supported
  * or if to throw a run-time exception.
  *
- * @author rich
  */
 public class TypeInferralConfig {
 

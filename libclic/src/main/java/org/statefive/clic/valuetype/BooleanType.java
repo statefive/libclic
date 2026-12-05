@@ -42,7 +42,6 @@ import org.statefive.clic.ClcParser;
  * </li>
  * </ul>
  *
- * @author rich
  */
 public class BooleanType extends AbstractValueType<Boolean, String> {
 

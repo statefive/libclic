@@ -18,7 +18,6 @@ package org.statefive.clic.valuetype;
 /**
  * Base class for value types.
  *
- * @author rich
  *
  * @param <T> data type to convert to.
  */

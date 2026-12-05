@@ -35,7 +35,6 @@ import org.statefive.clic.ClcException;
  * {@code org.apache.commons.configuration2.PropertiesConfiguration} property
  * reader.
  *
- * @author rich
  */
 public class PropertiesConfigurationReader extends AbstractPropertiesReader<Configuration> {
 

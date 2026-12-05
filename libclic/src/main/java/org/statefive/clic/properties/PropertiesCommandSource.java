@@ -20,7 +20,6 @@ import org.statefive.clic.Command;
 /**
  * Properties source representing properties for a specific command.
  *
- * @author rich
  */
 public class PropertiesCommandSource implements PropertiesSource {
     

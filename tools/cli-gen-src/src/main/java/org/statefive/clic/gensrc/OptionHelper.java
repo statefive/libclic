@@ -24,7 +24,6 @@ import org.statefive.clic.OptionListener;
 /**
  * CLI source generator option listener.
  *
- * @author rich
  */
 public class OptionHelper implements OptionListener {
 

@@ -35,7 +35,6 @@ import org.statefive.clic.valuetype.ShortType;
 
 /**
  *
- * @author rich
  */
 public class JavaPropertiesConfigurationGeneratorTest {
     

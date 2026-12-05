@@ -34,7 +34,6 @@ import org.statefive.clic.valuetype.ValueType;
 /**
  * Java utility properties implementation.
  *
- * @author rich
  */
 public class JavaPropertiesBuilder
         extends AbstractPropertiesBuilder<Properties> {

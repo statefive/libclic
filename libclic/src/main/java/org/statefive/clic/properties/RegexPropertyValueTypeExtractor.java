@@ -28,7 +28,6 @@ import org.statefive.clic.valuetype.ValueTypeFactory;
 /**
  * Determine property value types based on regular expressions.
  *
- * @author rich
  */
 public class RegexPropertyValueTypeExtractor {
 

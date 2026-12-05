@@ -22,7 +22,6 @@ import static org.statefive.clic.valuetype.BooleanType.TRUTH_MAPPINGS;
 
 /**
  *
- * @author rich
  */
 public class BooleanTypeTest {
 

@@ -26,7 +26,6 @@ import org.statefive.clic.Clc;
 
 /**
  *
- * @author rich
  */
 public abstract class AbstractTestPropertiesReader {
     

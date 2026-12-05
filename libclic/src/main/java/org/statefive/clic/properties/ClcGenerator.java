@@ -46,7 +46,6 @@ import org.statefive.clic.valuetype.ValueType;
  * Implementations can either create generators by setting fields on a per-field
  * basis, or implement an associated {@link ClcGeneratorBuilder}.
  *
- * @author rich
  *
  * @see Clc
  *

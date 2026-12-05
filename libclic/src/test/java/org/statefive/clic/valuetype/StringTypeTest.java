@@ -20,7 +20,6 @@ import static org.junit.Assert.*;
 
 /**
  *
- * @author rich
  */
 public class StringTypeTest {
 

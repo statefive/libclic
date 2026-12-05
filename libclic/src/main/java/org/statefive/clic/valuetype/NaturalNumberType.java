@@ -18,7 +18,6 @@ package org.statefive.clic.valuetype;
 /**
  * Interface for value types representing natural numbers.
  *
- * @author rich
  */
 public interface NaturalNumberType {
     

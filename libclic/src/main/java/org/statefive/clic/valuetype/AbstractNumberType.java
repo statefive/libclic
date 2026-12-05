@@ -31,7 +31,6 @@ import java.util.List;
  * that the number must be equal to or less than;</li>
  * </ul>
  *
- * @author rich
  *
  * @param <N> Numerical implementation.
  */

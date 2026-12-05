@@ -53,7 +53,6 @@ import org.statefive.clic.OptionsTypeEnum;
 /**
  * Provide helper calls for tests.
  *
- * @author rich
  */
 public class PropertiesTestHelper {
 

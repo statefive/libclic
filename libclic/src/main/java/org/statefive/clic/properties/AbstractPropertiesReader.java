@@ -29,7 +29,6 @@ import org.statefive.clic.valuetype.ValueType;
  * for a property named {@code host_name.primary}, the command line property key
  * will be {@code host-name-primary}.
  *
- * @author rich
  *
  * @param <P> Property implementation.
  */

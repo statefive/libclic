@@ -39,7 +39,6 @@ import static org.statefive.clic.GlobalConfiguration.GLOBAL_HELP_SWITCH_OPTS;
  * Builder to generate properties files to to override properties with command
  * line arguments.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */

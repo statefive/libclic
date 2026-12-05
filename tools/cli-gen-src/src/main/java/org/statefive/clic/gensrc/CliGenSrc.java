@@ -66,7 +66,6 @@ import org.statefive.clic.valuetype.ValueTypeFactory;
  * <p>
  * Caveat codificator (coder beware): Hacked, untested code.
  *
- * @author rich
  */
 public class CliGenSrc {
 

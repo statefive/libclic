@@ -25,7 +25,6 @@ import org.statefive.clic.valuetype.ValueType;
  * {@link #generateConfiguration(java.util.Map)} and
  * {@link #generateConfiguration(java.util.Map, java.util.Map)}.
  *
- * @author rich
  * @param <P>
  */
 public class BasicPropertiesClcGenerator<P extends BasicProperties> 

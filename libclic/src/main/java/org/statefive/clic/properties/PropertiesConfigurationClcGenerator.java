@@ -43,7 +43,6 @@ import org.statefive.clic.valuetype.ValueTypeFactory;
 /**
  * Generates CLC-formatted data based on Apache configuration.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */

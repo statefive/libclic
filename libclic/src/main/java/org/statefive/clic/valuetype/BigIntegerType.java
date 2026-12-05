@@ -21,7 +21,6 @@ import java.math.BigInteger;
  * Value type representing a Java {@code java.math.BigInteger}. Properties for
  * this type are defined in {@link AbstractNumberType}.
  *
- * @author rich
  */
 public class BigIntegerType extends AbstractNumberType<BigInteger, String>
         implements NaturalNumberType {

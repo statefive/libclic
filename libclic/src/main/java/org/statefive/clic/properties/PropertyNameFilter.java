@@ -23,7 +23,6 @@ import java.util.List;
  * options. Typically used against very large properties files where only some
  * properties need to be displayed when invoking command line help.
  *
- * @author rich
  */
 public class PropertyNameFilter {
 

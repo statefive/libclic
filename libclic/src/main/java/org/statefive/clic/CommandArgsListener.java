@@ -24,7 +24,6 @@ package org.statefive.clic;
  * Listeners will only be updated with arguments based on the command that was
  * invoked; for receiving updates top-based arguments, see {@link ArgsListener}.
  *
- * @author rich
  */
 public interface CommandArgsListener {
 

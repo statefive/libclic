@@ -31,7 +31,6 @@ import org.statefive.clic.valuetype.ValueType;
  * Base class providing support for a map of property keys to values as Java
  * {@code String}s.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */

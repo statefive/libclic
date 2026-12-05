@@ -20,7 +20,6 @@ import java.io.File;
 /**
  * File-based properties source.
  *
- * @author rich
  */
 public class PropertiesFileSource implements PropertiesSource<File> {
 

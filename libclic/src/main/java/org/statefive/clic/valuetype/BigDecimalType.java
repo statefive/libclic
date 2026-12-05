@@ -21,7 +21,6 @@ import java.math.BigDecimal;
  * Value type representing a Java {@code java.math.BigDecimal}. Properties for
  * this type are defined in {@link AbstractNumberType}.
  *
- * @author rich
  */
 public class BigDecimalType extends AbstractNumberType<BigDecimal, String> 
         implements RealNumberType {

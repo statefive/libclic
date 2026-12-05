@@ -44,7 +44,6 @@ import org.apache.commons.lang3.StringUtils;
  * (optional): default value to set list elements to if not set.
  * </ul>
  *
- * @author rich
  * 
  * @param <R> Renderable type.
  */

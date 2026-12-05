@@ -22,7 +22,6 @@ import org.junit.rules.TestName;
 
 /**
  *
- * @author rich
  */
 public class CommandTest {
     

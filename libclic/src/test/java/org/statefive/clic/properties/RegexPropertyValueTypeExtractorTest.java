@@ -32,7 +32,6 @@ import org.statefive.clic.valuetype.ValueType;
 
 /**
  *
- * @author rich
  */
 public class RegexPropertyValueTypeExtractorTest {
     

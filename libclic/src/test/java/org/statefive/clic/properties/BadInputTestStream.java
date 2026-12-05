@@ -25,7 +25,6 @@ import java.io.OutputStream;
  * <p>
  * Only the {@link #read()} method is used in this class.
  *
- * @author rich
  */
 public class BadInputTestStream extends InputStream {
 

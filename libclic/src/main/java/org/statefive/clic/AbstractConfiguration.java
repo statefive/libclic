@@ -20,7 +20,6 @@ import org.statefive.clic.valuetype.ValueType;
 /**
  * Base class for all configuration types.
  *
- * @author rich
  */
 public abstract class AbstractConfiguration {
 

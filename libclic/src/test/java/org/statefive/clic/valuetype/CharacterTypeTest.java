@@ -23,7 +23,6 @@ import static org.statefive.clic.valuetype.CharacterType.REGEX;
 
 /**
  *
- * @author rich
  */
 public class CharacterTypeTest {
 

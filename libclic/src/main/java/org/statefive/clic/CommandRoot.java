@@ -28,7 +28,6 @@ import static org.statefive.clic.ClcParser.COMMAND_NAME_REGEX;
  * associated with those commands down to the leaves of the tree. A command is a
  * leaf command if it has no child commands.
  *
- * @author rich
  */
 public class CommandRoot {
 

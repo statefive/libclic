@@ -43,7 +43,6 @@ import org.statefive.clic.valuetype.ValueType;
 
 /**
  *
- * @author rich
  */
 public class TypesafeConfigBuilder extends AbstractPropertiesBuilder<Config> {
 

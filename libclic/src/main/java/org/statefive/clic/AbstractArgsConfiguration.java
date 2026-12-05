@@ -46,7 +46,6 @@ package org.statefive.clic;
  * configurations can be defined, enabling an application to define any number
  * of different data types for any number of different arguments.
  *
- * @author rich
  */
 public abstract class AbstractArgsConfiguration extends AbstractConfiguration {
 

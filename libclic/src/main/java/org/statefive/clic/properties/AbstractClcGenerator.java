@@ -42,7 +42,6 @@ import org.statefive.clic.valuetype.ValueTypeFactory;
  * If no CLC is supplied, defaults for options type (long) and help will be
  * added to the configuration.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */

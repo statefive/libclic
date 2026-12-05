@@ -26,7 +26,6 @@ import org.statefive.clic.valuetype.DirUpdateListener;
 /**
  * Convenience class for callers utilising properties-based configurations.
  *
- * @author rich
  */
 public class PropertiesListenerBindings implements ArgsListener {
 

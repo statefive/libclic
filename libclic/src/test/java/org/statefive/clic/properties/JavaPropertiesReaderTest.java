@@ -24,7 +24,6 @@ import org.statefive.clic.ClcException;
 
 /**
  *
- * @author rich
  */
 public class JavaPropertiesReaderTest extends AbstractTestPropertiesReader {
 

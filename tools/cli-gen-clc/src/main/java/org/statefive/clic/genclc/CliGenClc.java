@@ -52,7 +52,6 @@ import org.statefive.clic.valuetype.ValueTypeFactory;
 /**
  * Tool to generate CLC (command line configuration) output.
  *
- * @author rich
  */
 public class CliGenClc {
 

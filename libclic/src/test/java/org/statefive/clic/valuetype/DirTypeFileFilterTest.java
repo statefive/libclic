@@ -24,7 +24,6 @@ import org.junit.Test;
 
 /**
  *
- * @author rich
  */
 public class DirTypeFileFilterTest {
 

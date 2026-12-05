@@ -24,7 +24,6 @@ package org.statefive.clic;
  * arguments; for receiving updates for command-based arguments, see
  * {@link CommandArgsListener}.
  *
- * @author rich
  */
 public interface ArgsListener {
 

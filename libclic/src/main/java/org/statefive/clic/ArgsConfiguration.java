@@ -69,7 +69,6 @@ import org.statefive.clic.valuetype.ListType;
  * configuration do not need to be present.</li>
  * </ul>
  *
- * @author rich
  */
 public class ArgsConfiguration extends AbstractArgsConfiguration {
 

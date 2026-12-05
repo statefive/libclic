@@ -26,7 +26,6 @@ import org.statefive.clic.ClcException;
  * All property readers must be set up with a {@link ClcGenerator}; properties
  * will be converted from their underlying form to the common CLC format.
  *
- * @author rich
  *
  * @param <P> Properties implementation.
  */
